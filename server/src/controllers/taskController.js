@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Task from '../models/Task.js';
 import Comment from '../models/Comment.js';
 import Project from '../models/Project.js';
@@ -11,8 +12,8 @@ import { badRequest, notFound } from '../utils/errors.js';
 import { logActivity } from '../utils/activity.js';
 
 export async function index(req, res) {
-  await getWorkspaceAccess(req.params.workspaceId, req.user.id);
-  const query = { workspace: req.params.workspaceId };
+  const { workspace } = await getWorkspaceAccess(req.params.workspaceId, req.user.id);
+  const query = { workspace: workspace._id };
   if (req.query.project !== undefined) query.project = objectIdFilter(req.query.project, 'project');
   if (req.query.status !== undefined) {
     if (!['todo', 'in-progress', 'done'].includes(req.query.status)) throw badRequest('Invalid task status');
@@ -107,5 +108,5 @@ function objectIdFilter(value, field) {
   if (typeof value !== 'string' || !/^[a-f\d]{24}$/i.test(value)) {
     throw badRequest(`Invalid ${field} id`);
   }
-  return value;
+  return new mongoose.Types.ObjectId(value);
 }

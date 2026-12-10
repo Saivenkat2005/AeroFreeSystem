@@ -64,6 +64,13 @@ if (mongoUri) {
     assert.equal(storedTask.workspace._id.toString(), workspaceId);
     assert.equal(storedTask.project._id.toString(), projectId);
     assert.equal(storedTask.assignee.email, 'mate@example.test');
+    const filteredTasks = await request(app)
+      .get(`/api/workspaces/${workspaceId}/tasks?project=${projectId}&search=Review&page=1&limit=1`)
+      .set('Authorization', memberHeader);
+    assert.equal(filteredTasks.body.data.pagination.total, 1);
+    const invalidFilter = await request(app).get(`/api/workspaces/${workspaceId}/tasks?assignee=invalid`)
+      .set('Authorization', memberHeader);
+    assert.equal(invalidFilter.status, 400);
     const initialProgress = await request(app).get(`/api/workspaces/${workspaceId}/projects`)
       .set('Authorization', memberHeader);
     assert.equal(initialProgress.body.data.projects[0].taskCount, 1);
