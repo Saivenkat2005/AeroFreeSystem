@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code0 Product Experience Report</title>
+  <style>
+    :root {
+      --navy: #14213d;
+      --navy-2: #20345e;
+      --indigo: #5967c8;
+      --pale: #eef0ff;
+      --ink: #263248;
+      --muted: #647086;
+      --line: #dce2ed;
+      --paper: #fff;
+      --wash: #f5f7fb;
+      --green: #27765e;
+      --amber: #926413;
+    }
+    @page {
+      size: A4;
+      margin: 19mm 16mm 18mm;
+      @top-left {
+        content: "FRIGGA CLOUD LABS  /  CODE0 ASSESSMENT";
+        color: #647086;
+        font: 8pt Inter, Aptos, "Segoe UI", sans-serif;
+        letter-spacing: .08em;
+      }
+      @top-right {
+        content: "PRODUCT EXPERIENCE";
+        color: #647086;
+        font: 8pt Inter, Aptos, "Segoe UI", sans-serif;
+      }
+      @bottom-left {
+        content: "BANDARU SAI VENKAT RAM  •  10 DEC 2026";
+        color: #647086;
+        font: 8pt Inter, Aptos, "Segoe UI", sans-serif;
+      }
+      @bottom-right {
+        content: "Page " counter(page);
+        color: #647086;
+        font: 8pt Inter, Aptos, "Segoe UI", sans-serif;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { color: var(--ink); background: var(--paper); font-family: Inter, Aptos, "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.48; }
+    body { margin: 0; }
+    a { color: #3448a5; text-decoration: none; overflow-wrap: anywhere; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+    h1 { font-size: 27pt; margin: 0 0 10pt; letter-spacing: -.025em; }
+    h2 { font-size: 17pt; margin: 25pt 0 8pt; padding-bottom: 5pt; border-bottom: 1px solid var(--line); break-after: avoid; }
+    h3 { font-size: 11.5pt; margin: 15pt 0 5pt; break-after: avoid; }
+    p { margin: 5pt 0 9pt; }
+    ul, ol { margin: 5pt 0 10pt; padding-left: 19pt; }
+    li { margin: 3pt 0; }
+    .cover { min-height: 253mm; display: flex; flex-direction: column; justify-content: space-between; padding: 18mm 13mm 12mm; background: linear-gradient(150deg, #14213d 0%, #20345e 65%, #5363bd 100%); color: #fff; page-break-after: always; }
+    .cover h1, .cover h2, .cover p { color: #fff; border: 0; }
+    .eyebrow { color: #c9d0ff !important; text-transform: uppercase; letter-spacing: .13em; font-weight: 700; font-size: 9pt; }
+    .cover-title { margin-top: 37mm; max-width: 150mm; }
+    .cover-title h1 { font-size: 34pt; }
+    .cover-title p { font-size: 13pt; color: #e2e8fa; max-width: 132mm; }
+    .cover-rule { height: 3px; width: 28mm; background: #949ff4; margin: 17pt 0; }
+    .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt 25pt; max-width: 150mm; border-top: 1px solid #ffffff55; padding-top: 15pt; }
+    .cover-meta span { display: block; color: #c9d0ff; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+    .cover-meta strong { display: block; margin-top: 3pt; color: #fff; font-size: 10pt; }
+    .cover-foot { font-size: 8.5pt; color: #d1d9ee; }
+    .toc { page-break-after: always; }
+    .toc li { padding: 2pt 0; }
+    .lead { color: var(--navy-2); font-size: 12pt; }
+    .callout { border-left: 3px solid var(--indigo); padding: 9pt 12pt; margin: 12pt 0; background: var(--pale); }
+    .warning { border-left-color: #cf9a34; background: #fff8e9; }
+    .success { border-left-color: var(--green); background: #edf8f3; }
+    .muted { color: var(--muted); }
+    .tag { display: inline-block; padding: 2pt 6pt; border-radius: 9pt; background: #eef0ff; color: #3448a5; font-size: 8pt; font-weight: 700; }
+    .table-wrap { width: 100%; overflow-wrap: anywhere; }
+    table { width: 100%; border-collapse: collapse; margin: 9pt 0 14pt; font-size: 8.3pt; line-height: 1.35; }
+    th { background: var(--navy); color: #fff; text-align: left; font-weight: 700; }
+    th, td { padding: 6pt 6pt; border: 1px solid var(--line); vertical-align: top; }
+    tr { break-inside: avoid; }
+    tbody tr:nth-child(even) { background: #f7f8fc; }
+    .small { font-size: 8.5pt; }
+    .source-list li { margin-bottom: 5pt; }
+    .placeholder { color: #7d5310; font-style: italic; }
+    .page-break { break-before: page; }
+    .footer-note { color: var(--muted); border-top: 1px solid var(--line); padding-top: 8pt; margin-top: 18pt; font-size: 8pt; }
+    @media print {
+      .cover { min-height: 253mm; }
+      h2, h3 { break-after: avoid; }
+      table { break-inside: auto; }
+      thead { display: table-header-group; }
+      .avoid-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <p class="eyebrow">Frigga Cloud Labs · Product Management Intern Assessment</p>
+      <div class="cover-title">
+        <h1>Code0 Product<br>Experience Report</h1>
+        <div class="cover-rule"></div>
+        <p>A developer-perspective review of the Code0 / CodeZero VS Code extension, with observed setup evidence separated from vendor-described capabilities and untested workflows.</p>
+      </div>
+    </div>
+    <div>
+      <div class="cover-meta">
+        <div><span>Candidate</span><strong>BANDARU SAI VENKAT RAM</strong></div>
+        <div><span>Product</span><strong>Code0 — AI-Native Engineering Workspace</strong></div>
+        <div><span>Assessment date</span><strong>10 December 2026</strong></div>
+        <div><span>Evidence status</span><strong>Setup observed · AI answers not evaluated</strong></div>
+      </div>
+      <p class="cover-foot">Prepared from public product information and recorded hands-on setup observations. No unobserved product output is represented as fact.</p>
+    </div>
+  </section>
+
+  <section class="toc">
+    <p class="eyebrow">Contents</p>
+    <h1>Report guide</h1>
+    <ol>
+      <li><a href="#summary">Executive summary</a></li>
+      <li><a href="#overview">Product overview, purpose and users</a></li>
+      <li><a href="#problems">Developer problems addressed</a></li>
+      <li><a href="#method">Evidence boundaries and assessment method</a></li>
+      <li><a href="#experience">Observed product experience</a></li>
+      <li><a href="#workflow">Codebase understanding workflow</a></li>
+      <li><a href="#strengths">Strengths and positive observations</a></li>
+      <li><a href="#friction">Friction and limitations in the evidence</a></li>
+      <li><a href="#opportunities">Improvement opportunities</a></li>
+      <li><a href="#assessment">Overall assessment and next evidence</a></li>
+    </ol>
+    <div class="callout warning"><strong>Evidence note.</strong> The recorded Code0 setup observations were made while working with a clean SkyBook clone, not the AeroFreeSystem source branch analyzed in the companion report. No Code0 repository question was submitted for AeroFreeSystem. Do not read this report as evidence of Code0 answer accuracy.</div>
+  </section>
+
+  <main>
+    <h2 id="summary">1. Executive Summary</h2>
+    <p class="lead">Code0 presents itself as a system-context workspace that helps developers and coding agents understand repositories before implementing changes. Public product material describes Code Graph, Feature Mapping, multi-repository context, Git Workspace, context-aware chat, and plan/task workflows. These are vendor-described capabilities, not all independently validated in this assessment.</p>
+    <p>Hands-on evidence is limited to setup: the installed extension was identified as <code>frigga.code0</code> version 2.3.0; the CodeZero activity-bar view opened; the original local workspace was shown as unindexed; and a separate clean public SkyBook clone was later shown as indexed with 65 files. No repository-analysis prompt or AI answer was captured. A safe automation attempt could not access the chat input, so it was not submitted. That is an execution limitation in the recorded session, not proof of a product defect.</p>
+    <p>Accordingly, this is a <strong>preliminary, evidence-bounded product review</strong>, not a quality verdict. Onboarding/index state is partially observed; architecture tracing, response quality, source citation accuracy, follow-up consistency, agent handoff, and plan execution remain untested. The strongest immediate recommendation is to complete a small, reproducible set of Code0 prompts and independently verify every returned path and claim before drawing conclusions.</p>
+
+    <h2 id="overview">2. Product Overview, Purpose and Value Proposition</h2>
+    <p>The VS Code Marketplace describes CodeZero as an AI engineering workspace that brings repository and organization-wide context into developer and coding-agent workflows. Its stated sequence is <strong>Understand → Plan → Build</strong>. It says that a coding-agent CLI is required and that agent turns run locally through the user’s selected CLI and subscription. These are statements from the product listing; this report does not independently verify implementation details or privacy behavior.</p>
+    <div class="callout"><strong>Product hypothesis to evaluate:</strong> If a developer can discover the relevant modules, dependencies, implementation paths, and change risks before editing, the product may reduce manual repository archaeology and repeated context-setting for AI agents. Measuring that benefit requires task-based comparison and source-grounded answer checks.</div>
+    <table>
+      <thead><tr><th>Marketplace-described capability</th><th>Potential developer job</th><th>Evidence status here</th></tr></thead>
+      <tbody>
+        <tr><td>Code Graph</td><td>See module, directory, dependency, and repository connections.</td><td>Described on the official listing; not exercised in this assessment.</td></tr>
+        <tr><td>Feature Mapping</td><td>Trace a product feature through repositories, files, dependencies, and components.</td><td>Described on the official listing; not tested with AeroFreeSystem.</td></tr>
+        <tr><td>Context-aware chat and multi-repo workspaces</td><td>Ask implementation questions with repository context available.</td><td>Setup/index state observed; no answer captured.</td></tr>
+        <tr><td>Git Workspace</td><td>Inspect branches, commits, diffs, blame, and related Git operations.</td><td>Described on the official listing; not operated in this session.</td></tr>
+        <tr><td>Plans, tasks, Auto Mode, Coffee Mode</td><td>Review a proposed change plan and monitor agent execution.</td><td>Described on the official listing; not tested.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="problems">3. Developer Problems Addressed</h3>
+    <p>Code0’s stated purpose maps to recurring work in unfamiliar repositories: locating feature ownership, tracing cross-file behavior, understanding dependencies, distinguishing local from organization-wide context, and giving an agent enough context to plan a change. Those are relevant problem areas, but this report does not claim user interviews or measured prevalence. The AeroFreeSystem branch provides concrete examples of code spread across a React client, an API wrapper, Express routes, controllers, services, and Mongoose models; this is repository evidence for why traces can be useful, not evidence that Code0 succeeded at those traces.</p>
+
+    <h2 id="method">4. Evidence Boundaries and Assessment Method</h2>
+    <ul>
+      <li><strong>Observed setup:</strong> Code0 extension identity/version and CodeZero view activation; an open workspace shown as unindexed; later, a clean SkyBook public clone shown as indexed with 65 files.</li>
+      <li><strong>Not observed:</strong> No exact Code0 prompt, model response, citations, repository answer, screenshot export, plan, or agent execution is available.</li>
+      <li><strong>Repository boundary:</strong> The setup/index observations were for SkyBook. AeroFreeSystem was analyzed independently from GitHub source on its populated feature branch. Code0 was not used to analyze that branch.</li>
+      <li><strong>Product-source boundary:</strong> Marketplace text is vendor-described functionality. It is not treated as an independent performance result.</li>
+      <li><strong>Defect boundary:</strong> An untested workflow or automation limitation is not classified as a Code0 defect.</li>
+    </ul>
+
+    <h2 id="experience">5. Observed Product Experience</h2>
+    <p>The table records only actions and outcomes available in the assessment history. The “potential improvement” column is a product hypothesis, not a confirmed defect.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Attempt and outcome</th><th>What worked</th><th>What was difficult</th><th>Developer impact</th><th>Potential improvement</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Extension setup.</strong> Checked the installed extension listing and opened the CodeZero activity-bar view. The observed ID/version was <code>frigga.code0@2.3.0</code>; the view opened.</td>
+            <td>Extension identity was discoverable and the view activation succeeded.</td>
+            <td>Installation method and authentication/onboarding result were not recorded.</td>
+            <td>Readiness beyond extension discovery and view activation cannot be assessed; onboarding effort is unknown.</td>
+            <td>Provide a compact, persistent setup checklist with agent CLI, account, organization, repository, and index prerequisites. Validate whether this is needed in user testing.</td>
+          </tr>
+          <tr>
+            <td><strong>Workspace/index readiness.</strong> Inspected repository status in the CodeZero view. The original workspace was shown as unindexed. A separate clean public SkyBook clone was later listed with 65 indexed files.</td>
+            <td>The view communicated that repository context had an index prerequisite; the clean clone reached an indexed state.</td>
+            <td>The original folder was not the selected public Git checkout and contained a local <code>.env</code>; it was not shared. A clean clone was required to preserve the privacy boundary. No AeroFreeSystem indexing result is claimed.</td>
+            <td>The original workspace could not provide repository context in that state; safely using the public source required a separate clean checkout.</td>
+            <td>Make repository identity, branch/commit, ignored files, and index status explicit before indexing; show what is included and exclude local secrets by default. Validate UX and policy with users.</td>
+          </tr>
+          <tr>
+            <td><strong>Repository Q&amp;A.</strong> No prompt was submitted. In the recorded session, the chat input was not accessible to the available safe UI automation, and the typing attempt was rejected.</td>
+            <td>No unsupported AI answer was recorded or presented as a result.</td>
+            <td>The automation limitation prevented submitting a prompt; it is not evidence that a human user cannot type.</td>
+            <td>Answer accuracy, citations, usefulness, latency, and follow-up behavior remain unknown, so productivity benefit cannot be judged.</td>
+            <td>For future evaluation, capture a real user-entered prompt and response. Separately test keyboard/accessibility behavior; add a clear focusable input and accessible error/state feedback if testing confirms a gap.</td>
+          </tr>
+          <tr>
+            <td><strong>Architecture, dependencies, and code navigation in Code0.</strong> Not performed on AeroFreeSystem.</td>
+            <td>No product behavior is inferred.</td>
+            <td>No graph, feature-map, or chat interaction was recorded.</td>
+            <td>It is not possible to assess whether those workflows improve cross-file understanding or save investigation time.</td>
+            <td>Run the prompt set in Section 10 against a pinned AeroFreeSystem branch and independently verify each path and relation.</td>
+          </tr>
+          <tr>
+            <td><strong>Plans, Git operations, and agent handoff.</strong> Not exercised.</td>
+            <td>Marketplace documentation gives a starting list of workflows to test.</td>
+            <td>No plan, Git operation, or agent run was observed.</td>
+            <td>Confidence in reviewability, safety controls, branch behavior, plan accuracy, and context transfer remains unknown.</td>
+            <td>Use a harmless sandbox change and record plan, approval boundary, agent context, changed files, and validation evidence before assessing.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>5.1 Installation and Setup Experience</h3>
+    <p>The extension listing exposed the product ID and version, and the CodeZero view opened in the observed VS Code profile. The exact installation method and account/organization onboarding outcome were not recorded. Setup success is therefore limited to extension discovery and view activation.</p>
+    <h3>5.2 Repository Exploration Experience</h3>
+    <p>The original open workspace appeared as unindexed; a separate clean public SkyBook clone later appeared as indexed with 65 files. The clone was used to keep local <code>.env</code> data outside the indexed folder. This is setup evidence for SkyBook only. The AeroFreeSystem branch was not indexed or queried in Code0.</p>
+    <h3>5.3 Architecture Exploration</h3>
+    <p><strong>Not performed in Code0.</strong> The architecture in the companion report was independently traced from GitHub source. No Code0-generated architecture response, graph, or screenshot is available. <span class="placeholder">[Placeholder: record an architecture prompt, Code0 answer, source verification, and genuine evidence after testing.]</span></p>
+    <h3>5.4 Module and Dependency Exploration</h3>
+    <p><strong>Not performed in Code0.</strong> Code Graph and Feature Mapping are described by the Marketplace, but their behavior, completeness, filters, and source links were not evaluated here. <span class="placeholder">[Placeholder: record a graph/feature-map task and verify every shown relationship against the pinned commit.]</span></p>
+    <h3>5.5 Code Navigation Experience</h3>
+    <p><strong>Not performed in Code0.</strong> No Code0 search result or symbol navigation was observed. <span class="placeholder">[Placeholder: test whether a returned symbol opens the correct file and location, then record the actual result.]</span></p>
+
+    <h2 id="workflow">6. Codebase Understanding Workflow</h2>
+    <p>A developer-oriented evaluation should test a complete loop rather than isolated feature claims:</p>
+    <ol>
+      <li>Confirm repository, branch, commit, and selected organization context.</li>
+      <li>Check the index state and whether the intended checkout is available.</li>
+      <li>Ask a bounded architecture question and request source paths.</li>
+      <li>Trace one user workflow from UI to API endpoint and persistence.</li>
+      <li>Ask which files are likely to change for a small, specified requirement.</li>
+      <li>Verify claims against source; record missing, incorrect, or unsupported links.</li>
+      <li>Review a proposed plan before permitting any code-writing agent to execute.</li>
+      <li>Compare the agent’s context, plan, and changes with the original prompt.</li>
+    </ol>
+    <div class="callout warning"><strong>Evaluation status:</strong> This loop is a recommended test protocol, not a description of a completed Code0 workflow.</div>
+
+    <h2 id="strengths">7. Strengths and Positive Observations</h2>
+    <ul>
+      <li>The extension was identifiable by its marketplace ID and version in the recorded environment.</li>
+      <li>The CodeZero view opened successfully in the observed setup session.</li>
+      <li>The view distinguished an unindexed workspace from an indexed repository state in the captured setup record.</li>
+      <li>The official listing presents a coherent “Understand → Plan → Build” value narrative and documents supported local coding-agent CLIs and repository-context concepts.</li>
+      <li>These observations establish setup and product-positioning evidence only; they do not establish answer quality or usability across the full workflow.</li>
+    </ul>
+
+    <h2 id="friction">8. Usability Challenges and Evidence Gaps</h2>
+    <table>
+      <thead><tr><th>Area</th><th>What is known</th><th>What remains unverified</th></tr></thead>
+      <tbody>
+        <tr><td>Installation and onboarding</td><td>Extension detected; view opened.</td><td>Install journey, sign-in, organization selection, agent setup, and recovery from setup errors.</td></tr>
+        <tr><td>Indexing</td><td>One clean SkyBook clone showed 65 indexed files; original workspace showed unindexed.</td><td>Index duration, progress visibility, incremental updates, exclusions, failure states, and AeroFreeSystem behavior.</td></tr>
+        <tr><td>Architecture and navigation</td><td>Official listing describes graph and feature mapping.</td><td>Relationship accuracy, useful granularity, path provenance, filtering, and navigation to source.</td></tr>
+        <tr><td>Chat and answers</td><td>No prompt or response was captured.</td><td>Correctness, source citations, uncertainty handling, latency, context limits, and follow-up consistency.</td></tr>
+        <tr><td>Agent workflow</td><td>Marketplace lists coding-agent CLI integrations and plans/tasks.</td><td>CLI discovery, context transfer, approval boundaries, execution logs, and safe recovery.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="opportunities">9. Opportunities for Improvement</h2>
+    <p>These are testable opportunities, not findings of confirmed product defects.</p>
+    <ol>
+      <li><strong>Transparent repository readiness:</strong> show repository, branch, commit, index freshness, exclusions, and next action together.</li>
+      <li><strong>Source-grounded traces:</strong> make each architecture or feature claim navigable to exact files and symbols, with uncertainty called out.</li>
+      <li><strong>Change impact preview:</strong> identify likely affected modules, routes, models, tests, and downstream consumers before execution.</li>
+      <li><strong>API workflow trace:</strong> follow an endpoint from UI/API client through middleware, route, controller, service, and persistence.</li>
+      <li><strong>Test and risk map:</strong> connect planned changes to relevant tests and clearly indicate missing coverage rather than imply risk prediction is certain.</li>
+      <li><strong>Accessible evaluation and recovery:</strong> ensure the prompt workflow can be used and evaluated with keyboard navigation and assistive technology.</li>
+    </ol>
+
+    <h2>10. Practical Code0 Evaluation Prompts</h2>
+    <p>These prompts are proposed for a future, explicitly recorded evaluation. They have <strong>not</strong> been submitted to Code0 in this assessment.</p>
+    <ol>
+      <li>“Summarize this repository’s frontend, backend, persistence layer, and tests. Cite exact source paths and flag anything you cannot verify.”</li>
+      <li>“Trace task creation from the React UI to the database. List the exact component, API helper, route, controller, service, model, and validation files.”</li>
+      <li>“How does authentication work from login to a protected workspace request? Identify token storage, transport, verification, and authorization checks.”</li>
+      <li>“If I add task labels, which files and tests are likely to change? Separate direct dependencies from inferred follow-on work.”</li>
+      <li>“Which tests cover workspace authorization and task creation? Identify important untested paths without claiming that untested code is broken.”</li>
+    </ol>
+    <p class="placeholder">[Evidence placeholder: add exact prompt, verbatim response, timestamp, repository branch/commit, source verification, and a genuine screenshot only after performing each interaction.]</p>
+
+    <h2 id="assessment">11. Overall Product Assessment</h2>
+    <div class="callout success"><strong>Assessment: Inconclusive — setup partially observed; product reasoning not evaluated.</strong> The recorded setup suggests that the extension view can open and communicate an index prerequisite, but there is no evidence here to judge Code0’s repository understanding, agent usefulness, or answer accuracy.</div>
+    <p>Before making a product-quality recommendation, complete at least three real Code0 interactions: one repository overview, one cross-file workflow trace, and one proposed change-impact question. Pin the repository commit, preserve exact prompts and responses, and verify paths and behavior independently. Capture genuine evidence only with appropriate privacy controls.</p>
+
+    <h2>12. Sources and Evidence Register</h2>
+    <ol class="source-list small">
+      <li><strong>[M1] Official Code0 Marketplace listing.</strong> Vendor-described purpose, setup, and feature categories. <a href="https://marketplace.visualstudio.com/items?itemName=frigga.code0">marketplace.visualstudio.com/items?itemName=frigga.code0</a>. Accessed 10 December 2026.</li>
+      <li><strong>[E1] Recorded setup observation.</strong> VS Code extension listing identified <code>frigga.code0@2.3.0</code>; CodeZero view opened.</li>
+      <li><strong>[E2] Recorded index-state observation.</strong> Original workspace was unindexed; separate clean public SkyBook clone later displayed 65 indexed files. This is not an AeroFreeSystem index result.</li>
+      <li><strong>[E3] Interaction boundary.</strong> No Code0 repository prompt/response was recorded. Available safe UI automation could not access the chat input in that session.</li>
+      <li><strong>[R1] AeroFreeSystem source baseline.</strong> Populated branch <code>copilot/featuredevflow-project-collaboration-platform</code> at commit <code>6df0afa91c0c59d466fb5e28f3e2c97d28fbeba0</code>. See the companion repository analysis.</li>
+    </ol>
+    <p class="footer-note">Prepared for the Frigga Cloud Labs Product Management Intern assessment. Product claims are identified as vendor-described unless independently observed. No user interviews, market statistics, or unrecorded Code0 outputs are asserted.</p>
+  </main>
+</body>
+</html>

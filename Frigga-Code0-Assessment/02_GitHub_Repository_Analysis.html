@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroFreeSystem GitHub Repository Analysis</title>
+  <style>
+    :root { --navy:#14213d; --navy2:#20345e; --indigo:#5967c8; --pale:#eef0ff; --ink:#263248; --muted:#647086; --line:#dce2ed; --wash:#f5f7fb; --green:#27765e; }
+    @page {
+      size:A4; margin:19mm 16mm 18mm;
+      @top-left { content:"FRIGGA CLOUD LABS  /  CODE0 ASSESSMENT"; color:#647086; font:8pt Inter,Aptos,"Segoe UI",sans-serif; letter-spacing:.08em; }
+      @top-right { content:"REPOSITORY ANALYSIS"; color:#647086; font:8pt Inter,Aptos,"Segoe UI",sans-serif; }
+      @bottom-left { content:"BANDARU SAI VENKAT RAM  •  SOURCE PINNED"; color:#647086; font:8pt Inter,Aptos,"Segoe UI",sans-serif; }
+      @bottom-right { content:"Page " counter(page); color:#647086; font:8pt Inter,Aptos,"Segoe UI",sans-serif; }
+    }
+    *{box-sizing:border-box} html{font-family:Inter,Aptos,"Segoe UI",Arial,sans-serif;font-size:9.8pt;line-height:1.46;color:var(--ink)} body{margin:0}
+    a{color:#3448a5;text-decoration:none;overflow-wrap:anywhere} h1,h2,h3{color:var(--navy);line-height:1.2}
+    h1{font-size:27pt;margin:0 0 10pt;letter-spacing:-.025em} h2{font-size:16.5pt;margin:23pt 0 8pt;padding-bottom:5pt;border-bottom:1px solid var(--line);break-after:avoid}
+    h3{font-size:11.2pt;margin:14pt 0 5pt;break-after:avoid} p{margin:5pt 0 8pt} ul,ol{padding-left:19pt;margin:5pt 0 10pt} li{margin:3pt 0}
+    .cover{min-height:253mm;display:flex;flex-direction:column;justify-content:space-between;padding:18mm 13mm 12mm;background:linear-gradient(150deg,#14213d,#20345e 65%,#5363bd);color:#fff;page-break-after:always}
+    .cover h1,.cover h2,.cover p{color:#fff;border:0}.eyebrow{color:#c9d0ff!important;text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:9pt}
+    .cover-title{margin-top:37mm;max-width:155mm}.cover-title h1{font-size:34pt}.cover-title p{font-size:12.5pt;color:#e2e8fa;max-width:137mm}
+    .cover-rule{height:3px;width:28mm;background:#949ff4;margin:17pt 0}.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:12pt 25pt;max-width:155mm;border-top:1px solid #ffffff55;padding-top:15pt}
+    .cover-meta span{display:block;color:#c9d0ff;font-size:8pt;text-transform:uppercase;letter-spacing:.08em}.cover-meta strong{display:block;margin-top:3pt;color:#fff;font-size:9.5pt}
+    .cover-foot{font-size:8.5pt;color:#d1d9ee}.toc{page-break-after:always}.toc li{padding:2pt 0}.lead{color:var(--navy2);font-size:11.5pt}
+    .callout{border-left:3px solid var(--indigo);padding:9pt 12pt;margin:11pt 0;background:var(--pale)}.warning{border-left-color:#c28925;background:#fff8e9}
+    .tag{display:inline-block;padding:2pt 6pt;border-radius:9pt;background:#eef0ff;color:#3448a5;font-size:8pt;font-weight:700}
+    table{width:100%;border-collapse:collapse;margin:8pt 0 13pt;font-size:8.25pt;line-height:1.34}th{background:var(--navy);color:#fff;text-align:left}
+    th,td{padding:5.5pt 6pt;border:1px solid var(--line);vertical-align:top}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f7f8fc}
+    .diagram{border:1px solid var(--line);background:#fbfcff;border-radius:7px;padding:12pt;margin:10pt 0 15pt;break-inside:avoid}
+    .flow{display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:wrap}
+    .node{flex:1 1 25mm;min-width:24mm;padding:9pt 7pt;text-align:center;border:1.4px solid #8692d5;border-radius:6px;background:#fff;color:var(--navy);font-size:8.2pt}
+    .node strong{display:block;font-size:8.8pt}.arrow{align-self:center;color:var(--indigo);font-size:17pt;font-weight:700}
+    .subcaption{margin-top:8pt;color:var(--muted);font-size:8pt}
+    .rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:7pt}
+    .rel{background:#fff;border:1px solid var(--line);border-radius:5px;padding:7pt;font-size:8.2pt}
+    .rel b{color:var(--navy)}.code{font-family:Consolas,"Cascadia Mono",monospace;font-size:8pt;background:#f4f6fb;padding:8pt;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .small{font-size:8.3pt}.muted{color:var(--muted)}.source-list li{margin-bottom:5pt}.footer-note{color:var(--muted);border-top:1px solid var(--line);padding-top:8pt;margin-top:18pt;font-size:8pt}
+    @media print{.cover{min-height:253mm}h2,h3{break-after:avoid}thead{display:table-header-group}.diagram{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <p class="eyebrow">Frigga Cloud Labs · Product Management Intern Assessment</p>
+      <div class="cover-title">
+        <h1>GitHub Repository<br>Analysis</h1>
+        <div class="cover-rule"></div>
+        <p>Source-grounded architecture and workflow review of the populated DevFlow implementation in AeroFreeSystem.</p>
+      </div>
+    </div>
+    <div>
+      <div class="cover-meta">
+        <div><span>Candidate</span><strong>BANDARU SAI VENKAT RAM</strong></div>
+        <div><span>Repository</span><strong>Saivenkat2005/AeroFreeSystem</strong></div>
+        <div><span>Analyzed branch</span><strong>copilot/featuredevflow-project-collaboration-platform</strong></div>
+        <div><span>Pinned commit</span><strong>6647f6b6f940659a38e09bd16bc89a5420c47461</strong></div>
+      </div>
+      <p class="cover-foot">Analysis uses the public GitHub source at the pinned commit. It does not claim that Code0 generated or verified any of these findings.</p>
+    </div>
+  </section>
+
+  <section class="toc">
+    <p class="eyebrow">Contents</p><h1>Report guide</h1>
+    <ol>
+      <li><a href="#scope">Scope and repository identity</a></li>
+      <li><a href="#overview">Project overview and business purpose</a></li>
+      <li><a href="#stack">Technology stack and structure</a></li>
+      <li><a href="#frontend">Frontend architecture</a></li>
+      <li><a href="#backend">Backend architecture and API</a></li>
+      <li><a href="#auth">Authentication and authorization</a></li>
+      <li><a href="#data">Database architecture and relationships</a></li>
+      <li><a href="#flows">Verified request and workflow traces</a></li>
+      <li><a href="#diagrams">Architecture diagrams</a></li>
+      <li><a href="#workflow">Execution, tests, and deployment</a></li>
+      <li><a href="#observations">Technical observations and Code0 use cases</a></li>
+      <li><a href="#sources">Evidence and source register</a></li>
+    </ol>
+    <div class="callout warning"><strong>Branch caveat.</strong> The repository’s <code>main</code> branch at <code>77d28c6561c736ee5b07862bc1063188b8664a65</code> contains only a 16-byte title README. The source-bearing project is on the feature branch pinned above. Findings in this report apply to that branch only; it is not merged into <code>main</code> in the inspected snapshot.</div>
+  </section>
+
+  <main>
+    <h2 id="scope">1. Scope and Repository Identity</h2>
+    <p class="lead">The populated branch identifies the application as <strong>DevFlow</strong>, a workspace-based project and team collaboration platform. The repository name is AeroFreeSystem, while the feature-branch README and package names use DevFlow.</p>
+    <table><thead><tr><th>Evidence item</th><th>Verified result</th></tr></thead><tbody>
+      <tr><td>Repository</td><td><a href="https://github.com/Saivenkat2005/AeroFreeSystem">github.com/Saivenkat2005/AeroFreeSystem</a></td></tr>
+      <tr><td>Default branch</td><td><code>main</code>, commit <code>77d28c6561c736ee5b07862bc1063188b8664a65</code>; root contains only <code>README.md</code> with the title “AeroFreeSystem”.</td></tr>
+      <tr><td>Source branch</td><td><code>copilot/featuredevflow-project-collaboration-platform</code>, analyzed at <code>6647f6b6f940659a38e09bd16bc89a5420c47461</code>.</td></tr>
+      <tr><td>Feature-branch scope</td><td>React/Vite client, Express/Mongoose API, MongoDB, tests, Docker Compose, Nginx configuration, and Markdown architecture/API/development documentation.</td></tr>
+      <tr><td>Method</td><td>Read public GitHub file trees and source at the pinned commit; no code was modified and no build, test, or runtime result was produced for this report.</td></tr>
+    </tbody></table>
+
+    <h2 id="overview">2. Project Overview and Business Purpose</h2>
+    <p>DevFlow provides a shared workspace for teams to organize projects, assigned tasks, comments, and progress. The UI and API use MongoDB-backed records rather than mock services, according to the README and source. Users can register, create or join workspaces, manage projects and tasks, invite existing accounts, comment on tasks, receive notifications, view activity, and review analytics.</p>
+    <p><strong>Business purpose:</strong> centralize lightweight team-work coordination and make project ownership, task status, and team activity visible. This purpose is grounded in the README, page copy, API routes, and data models; no customer segment or commercial positioning beyond that is asserted.</p>
+
+    <h2 id="stack">3. Technology Stack and Repository Structure</h2>
+    <table><thead><tr><th>Layer</th><th>Declared stack</th><th>Source evidence</th></tr></thead><tbody>
+      <tr><td>Language/runtime</td><td>JavaScript ES modules; package metadata and Dockerfiles target Node.js 24.</td><td><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/package.json">package.json</a>; both Dockerfiles.</td></tr>
+      <tr><td>Frontend</td><td>React 19, Vite 8, React Router 7, Tailwind CSS 4, Axios, Recharts.</td><td><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/package.json">client/package.json</a>.</td></tr>
+      <tr><td>Backend</td><td>Node.js, Express 5, Mongoose 9, Zod, bcryptjs, jsonwebtoken, Helmet, CORS, dotenv.</td><td><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/package.json">server/package.json</a>.</td></tr>
+      <tr><td>Persistence</td><td>MongoDB 8 image for container workflow; Mongoose ObjectId references.</td><td><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/docker-compose.yml">docker-compose.yml</a>; <code>server/src/models/</code>.</td></tr>
+      <tr><td>Testing</td><td>Node.js built-in test runner, Supertest; optional MongoDB-backed workflow test.</td><td><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/package.json">server/package.json</a>; <code>server/test/</code>.</td></tr>
+      <tr><td>Container/web serving</td><td>Docker Compose, MongoDB container, Node API container, Nginx static client.</td><td><code>docker-compose.yml</code>, <code>client/Dockerfile</code>, <code>server/Dockerfile</code>, <code>client/nginx.conf</code>.</td></tr>
+    </tbody></table>
+    <div class="code">AeroFreeSystem/
+├── package.json                  # npm workspaces: client + server
+├── README.md                     # DevFlow overview and setup (feature branch)
+├── docker-compose.yml            # mongo, API, client, named volume
+├── docs/                          # architecture, API, schema, workflow
+├── client/
+│   ├── Dockerfile, nginx.conf
+│   └── src/ App.jsx, api.js, auth.jsx, AnalyticsChart.jsx, styles.css
+└── server/
+    ├── Dockerfile
+    ├── src/
+    │   ├── app.js, index.js
+    │   ├── routes/, controllers/, services/
+    │   ├── models/, middleware/, validators/, utils/, config/
+    └── test/ api.test.js, workflow.test.js</div>
+
+    <h2 id="frontend">4. Frontend Architecture</h2>
+    <p><code>client/src/main.jsx</code> mounts React under <code>BrowserRouter</code> and <code>AuthProvider</code>. <code>App.jsx</code> contains route composition and most screen/page components: login/register, dashboard, projects, task board, team, notifications, analytics, and settings. The analytics chart is split into <code>AnalyticsChart.jsx</code> and lazily loaded. <code>auth.jsx</code> owns user/session state; <code>api.js</code> is the shared Axios client; <code>styles.css</code> contains application styles.</p>
+    <p>Axios uses <code>VITE_API_URL</code> or defaults to <code>http://localhost:4000/api</code>. A request interceptor adds the stored <code>devflow-token</code> as a Bearer token. A 401 response removes the local token and emits a <code>devflow:unauthorized</code> event; the auth provider clears the user. Pages call the shared client directly from <code>App.jsx</code>; there is no separate per-feature frontend service layer in this snapshot.</p>
+
+    <h2 id="backend">5. Backend Architecture and API</h2>
+    <p><code>server/src/index.js</code> loads environment configuration, checks the JWT secret, connects MongoDB, then starts the HTTP listener. <code>app.js</code> configures Helmet, CORS, JSON parsing, the health endpoint, the <code>/api</code> router, a 404 response, and centralized error handling. <code>routes/index.js</code> maps HTTP paths to controller functions. Controllers handle HTTP and validation; workspace and task rules are delegated to services where present. Models perform persistence through Mongoose.</p>
+    <p>The services are not a universal layer: <code>workspaceService.js</code> centralizes membership/admin checks and workspace operations; <code>taskService.js</code> handles task create/update and assignment side effects. Auth, project, notification, and some task query behavior live directly in controllers.</p>
+    <table><thead><tr><th>API group</th><th>Representative routes</th><th>Controller / main path</th></tr></thead><tbody>
+      <tr><td>Health</td><td><code>GET /api/health</code></td><td>Inline in <code>server/src/app.js</code>; public liveness only.</td></tr>
+      <tr><td>Auth</td><td><code>POST /api/auth/register</code>, <code>POST /api/auth/login</code>, <code>GET /api/auth/me</code></td><td><code>authController.js</code>; current-user route is protected.</td></tr>
+      <tr><td>Workspaces / members</td><td><code>/api/workspaces</code>, <code>/api/workspaces/:workspaceId/members</code></td><td><code>workspaceController.js</code> and <code>workspaceService.js</code>.</td></tr>
+      <tr><td>Projects</td><td><code>/api/workspaces/:workspaceId/projects</code></td><td><code>projectController.js</code>; progress is derived by aggregating tasks.</td></tr>
+      <tr><td>Tasks / comments</td><td><code>/api/workspaces/:workspaceId/tasks</code>, <code>/api/tasks/:taskId/comments</code></td><td><code>taskController.js</code>, <code>taskService.js</code>; Zod input schemas.</td></tr>
+      <tr><td>Notifications</td><td><code>GET /api/notifications</code>, <code>PATCH /api/notifications/:id/read</code></td><td><code>notificationController.js</code>.</td></tr>
+      <tr><td>Activity / analytics</td><td><code>GET /api/workspaces/:workspaceId/activity</code>, <code>/analytics</code></td><td><code>workspaceController.js</code>; reads activity and aggregates task metrics.</td></tr>
+    </tbody></table>
+
+    <h2 id="auth">6. Authentication and Authorization</h2>
+    <p>Registration validates input, hashes passwords with bcryptjs, stores the hash, and creates a JWT. Login loads the hidden hash and compares it before signing a token. The frontend stores that JWT in <code>localStorage</code> and sends it in the <code>Authorization: Bearer …</code> header. <code>authenticate</code> verifies signature/expiry using <code>JWT_SECRET</code> and attaches <code>req.user.id</code>.</p>
+    <p>Protected routes use workspace membership checks. <code>getWorkspaceAccess</code> requires a <code>WorkspaceMember</code> record; <code>requireWorkspaceAdmin</code> further limits management actions to <code>owner</code> or <code>admin</code>. Workspace deletion is owner-only. Invitees must already have an account; the README says email delivery and password reset are not implemented. This summarizes the current source behavior and is not a security audit.</p>
+
+    <h2 id="data">7. Database Architecture and Relationships</h2>
+    <p>All domain records are Mongoose models using MongoDB ObjectIds. Relationship enforcement is implemented in services/controllers rather than by relational foreign keys. A WorkspaceMember join model carries role information and has a unique compound index on workspace/user.</p>
+    <div class="diagram">
+      <div class="rel-grid">
+        <div class="rel"><b>User</b><br>Identity; unique normalized email; password hash excluded from default selection.</div>
+        <div class="rel"><b>Workspace</b><br>Owner → User; shared settings.</div>
+        <div class="rel"><b>WorkspaceMember</b><br>Workspace → Workspace; user → User; role; unique (workspace, user).</div>
+        <div class="rel"><b>Project</b><br>Workspace → Workspace; createdBy → User; status and optional due date.</div>
+        <div class="rel"><b>Task</b><br>Workspace → Workspace; project → Project; assignee/createdBy → User.</div>
+        <div class="rel"><b>Comment</b><br>Task → Task; author → User.</div>
+        <div class="rel"><b>Notification</b><br>recipient → User; workspace → Workspace; optional task → Task.</div>
+        <div class="rel"><b>ActivityLog</b><br>workspace → Workspace; actor → User; entityType + entityId identify the target.</div>
+      </div>
+      <p class="code">User 1 ── * WorkspaceMember * ── 1 Workspace 1 ── * Project 1 ── * Task
+User 1 ── * Task (assignee / creator)       Task 1 ── * Comment ── 1 User (author)
+User 1 ── * Notification; Workspace 1 ── * Notification; Task 0..1 ── * Notification
+Workspace 1 ── * ActivityLog ── 1 User (actor); entityId is a polymorphic ObjectId</p>
+    </div>
+    <p>Project progress and workspace analytics are derived from task records rather than stored duplicate counters. Project/workspace deletion explicitly removes related records in controller code using multiple model operations. The data model itself does not define relational cascade behavior or a transaction in the inspected deletion path.</p>
+
+    <h2 id="flows">8. Verified Request and Workflow Traces</h2>
+    <h3>Task creation: browser to persistence</h3>
+    <ol>
+      <li><code>Tasks</code> in <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/App.jsx">client/src/App.jsx</a> submits <code>POST /workspaces/:workspaceId/tasks</code>.</li>
+      <li><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/api.js">client/src/api.js</a> applies the base URL and Bearer token.</li>
+      <li><a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/src/routes/index.js">server/src/routes/index.js</a> protects the route and dispatches to <code>tasks.create</code>.</li>
+      <li><code>taskController.create</code> validates the body and project ID, then calls <code>createTask</code>.</li>
+      <li><code>taskService.createTask</code> checks workspace access, verifies the project belongs to that workspace, and verifies an assignee is a member.</li>
+      <li>The service persists a <code>Task</code>, then may create a <code>Notification</code> and an <code>ActivityLog</code>.</li>
+    </ol>
+    <p class="small">This trace is source-derived at commit <code>6647f6b</code>. The Code0 extension was not used to produce it.</p>
+    <h3>Authentication and protected request</h3>
+    <p><code>AuthPage.submit</code> → <code>AuthContext.authenticate</code> → Axios <code>POST /auth/register|login</code> → route → <code>authController.register|login</code> → bcryptjs + <code>User</code> model → <code>createToken</code>. Later requests attach the JWT; <code>authenticate</code> verifies it; workspace controllers/services check membership and role before returning data.</p>
+
+    <h2 id="diagrams">9. Architecture Diagrams</h2>
+    <h3>9.1 High-level system architecture</h3>
+    <div class="diagram"><div class="flow">
+      <div class="node"><strong>Browser</strong>React 19 UI<br>Vite-built assets</div><div class="arrow">→</div>
+      <div class="node"><strong>Express API</strong>JSON REST<br>Node.js 24</div><div class="arrow">→</div>
+      <div class="node"><strong>Mongoose</strong>Models + queries<br>ObjectId references</div><div class="arrow">→</div>
+      <div class="node"><strong>MongoDB</strong>DevFlow data<br>Docker Compose service</div>
+    </div><p class="subcaption">Client and API are separate npm workspaces and containers; Compose provides MongoDB persistence through a named volume.</p></div>
+    <h3>9.2 Frontend-to-backend communication</h3>
+    <div class="diagram"><div class="flow">
+      <div class="node"><strong>Page/component</strong>App.jsx workflow</div><div class="arrow">→</div>
+      <div class="node"><strong>Axios wrapper</strong>api.js base URL + JWT</div><div class="arrow">→</div>
+      <div class="node"><strong>HTTP API</strong>/api resource path</div><div class="arrow">→</div>
+      <div class="node"><strong>Response</strong>{ success, data } or error</div>
+    </div></div>
+    <h3>9.3 API request lifecycle (protected workspace task request)</h3>
+    <div class="diagram"><div class="flow">
+      <div class="node"><strong>Express app</strong>Helmet · CORS · JSON</div><div class="arrow">→</div>
+      <div class="node"><strong>Router</strong>match path + authenticate</div><div class="arrow">→</div>
+      <div class="node"><strong>Controller</strong>validate + HTTP response</div><div class="arrow">→</div>
+      <div class="node"><strong>Service</strong>workspace rules</div><div class="arrow">→</div>
+      <div class="node"><strong>Models</strong>Task / Notification / ActivityLog</div>
+    </div><p class="subcaption">Errors flow to centralized error middleware. Public registration/login routes omit authenticate; health is defined directly on the app.</p></div>
+    <h3>9.4 Database relationship diagram</h3>
+    <div class="diagram"><div class="rel-grid">
+      <div class="rel"><b>Users and workspaces</b><br>User 1—* WorkspaceMember *—1 Workspace. Workspace.owner also references User.</div>
+      <div class="rel"><b>Projects and tasks</b><br>Workspace 1—* Project; Project 1—* Task; Task also carries workspace reference.</div>
+      <div class="rel"><b>Task collaboration</b><br>Task 1—* Comment; User authors comments and may be assigned to tasks.</div>
+      <div class="rel"><b>Signals</b><br>Workspace/User/Task references feed Notifications; ActivityLog references workspace/actor and stores a polymorphic entity ID.</div>
+    </div></div>
+    <h3>9.5 Main module dependency diagram</h3>
+    <div class="diagram">
+      <p class="code">client/src/main.jsx → AuthProvider + App.jsx → api.js → Express /api
+server/src/index.js → config/database.js + app.js
+app.js → routes/index.js → auth/workspace/project/task/notification controllers
+controllers → validators + workspaceService/taskService + utils
+services/controllers → Mongoose models → MongoDB
+controllers/services → activity and notification models for team-visible events</p>
+      <p class="subcaption">This is a source-derived module map, not a Code0-generated graph.</p>
+    </div>
+
+    <h2 id="workflow">10. Execution, Tests, and Deployment</h2>
+    <p>The root package declares npm workspaces <code>client</code> and <code>server</code>. Its scripts are <code>npm test</code> (server workspace) and <code>npm run build</code> (client workspace). Workspace scripts declare separate Vite client dev/production commands and Node server dev/start/test commands. The README documents local setup with MongoDB and an environment file; <code>.env.example</code> contains example variable names and placeholder values.</p>
+    <p>Docker Compose defines MongoDB 8 with a health check and named volume, the Node API dependent on Mongo health, and a client image served by Nginx. The frontend is built with <code>VITE_API_URL</code> at image-build time. No deployment beyond this container setup is claimed. No GitHub Actions workflow appeared in the inspected root tree.</p>
+    <table><thead><tr><th>Test layer</th><th>Source coverage</th><th>Execution status in this assessment</th></tr></thead><tbody>
+      <tr><td>API boundary tests</td><td>Four cases: health, unauthenticated protected route, invalid registration, unknown route.</td><td>Not run; source inspected only.</td></tr>
+      <tr><td>Workflow integration test</td><td>One Mongo-backed collaboration path: registration, workspace membership, project/task creation, notifications, comments, progress, analytics, authorization.</td><td>Gated by <code>MONGODB_TEST_URI</code>; skipped without it. Not run here.</td></tr>
+      <tr><td>Frontend tests</td><td>No frontend test files or frontend test script were found in the pinned tree/manifests.</td><td>Not available in inspected configuration.</td></tr>
+      <tr><td>Build</td><td>Root script delegates to Vite client build.</td><td>Not run.</td></tr>
+    </tbody></table>
+    <div class="callout warning"><strong>Test-data safety:</strong> <code>server/test/workflow.test.js</code> calls <code>dropDatabase()</code> on <code>MONGODB_TEST_URI</code> before and after the integration workflow. Use only a disposable isolated test database; never point this variable at data that must be retained.</div>
+
+    <h2 id="observations">11. Technical Observations and Code0 Use Cases</h2>
+    <ul>
+      <li><strong>Verified architecture:</strong> the full-stack flow spans several explicit layers and is traceable through stable route/controller/service/model names.</li>
+      <li><strong>Discoverability:</strong> much of the UI is in one <code>App.jsx</code>, while backend modules are more layered. Feature-specific code navigation benefits from symbol/path tracing.</li>
+      <li><strong>Repository identity:</strong> the public default branch does not contain the source reviewed here; a developer must select the populated feature branch and pin its commit.</li>
+      <li><strong>Docs:</strong> the analyzed feature branch contains architecture, schema, API, and workflow Markdown docs. Their presence does not prove they are current beyond this commit.</li>
+      <li><strong>Coverage:</strong> server tests cover boundary and one end-to-end collaboration path; the feature set is broader than those tests, and no frontend test harness is declared.</li>
+    </ul>
+    <table><thead><tr><th>Developer question</th><th>Source-grounded trace to request from Code0</th><th>Assessment status</th></tr></thead><tbody>
+      <tr><td>How is the client organized?</td><td>Ask Code0 to map <code>main.jsx</code>, <code>App.jsx</code>, <code>auth.jsx</code>, <code>api.js</code>, and the lazy analytics chart; distinguish routes from shared session/API helpers.</td><td>Vendor listing describes feature mapping; no Code0 response tested.</td></tr>
+      <tr><td>Where does a task get created?</td><td>App.jsx → api.js → routes/index.js → taskController.create → taskService.createTask → Task / Notification / ActivityLog.</td><td>Independently traced from source; not asked of Code0.</td></tr>
+      <tr><td>How does an API request move through the server?</td><td>Ask for route, auth middleware, controller, Zod schema, service (where used), models, side effects, and error response.</td><td>Vendor listing describes Code Graph/Feature Mapping; not tested on this branch.</td></tr>
+      <tr><td>How are workspace roles enforced?</td><td>Route authenticate → workspace controller/service → WorkspaceMember role checks.</td><td>Independently traced from source; Code0 untested.</td></tr>
+      <tr><td>How are data entities related?</td><td>Ask for User, Workspace, WorkspaceMember, Project, Task, Comment, Notification, and ActivityLog references and distinguish references from polymorphic entity IDs.</td><td>Suggested graph/schema task; no Code0 answer captured.</td></tr>
+      <tr><td>How does project progress reach the dashboard?</td><td>projectController.index aggregates Task status; App.jsx renders project list/progress data; analytics uses workspaceController.</td><td>Independently traced from source; Code0 untested.</td></tr>
+      <tr><td>What tests protect a change?</td><td>api.test.js and workflow.test.js, with integration path gated by MONGODB_TEST_URI.</td><td>Files inspected; no test execution or Code0 answer.</td></tr>
+      <tr><td>How is the project run and packaged?</td><td>Ask Code0 to explain npm workspace scripts, .env.example, Compose service ordering/health checks, and Nginx client serving.</td><td>Files inspected independently; no Code0 workflow tested.</td></tr>
+    </tbody></table>
+    <p><strong>Code0 evidence distinction:</strong> The official listing advertises Code Graph, Feature Mapping, context-aware chat, and Git Workspace. The assessment’s hands-on record contains no Code0 response for AeroFreeSystem. The mappings above are suggested Code0 tasks, not claims about its outputs.</p>
+
+    <h2 id="sources">12. Evidence and Source Register</h2>
+    <ol class="source-list small">
+      <li><strong>[R1] Pinned feature branch and tree:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/tree/6647f6b6f940659a38e09bd16bc89a5420c47461">AeroFreeSystem at commit 6647f6b6f940659a38e09bd16bc89a5420c47461</a>.</li>
+      <li><strong>[R2] README:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/README.md">project, stack, setup, test, and implementation limitations</a>.</li>
+      <li><strong>[R3] Package manifests:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/package.json">root</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/package.json">client</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/package.json">server</a>.</li>
+      <li><strong>[R4] Client:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/main.jsx">main.jsx</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/App.jsx">App.jsx</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/auth.jsx">auth.jsx</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/api.js">api.js</a>.</li>
+      <li><strong>[R5] API:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/src/app.js">app.js</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/src/index.js">index.js</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/src/routes/index.js">routes/index.js</a>.</li>
+      <li><strong>[R6] Domain implementation:</strong> server controllers, services, Mongoose models, validators, middleware, and utilities under <code>server/src/</code> at [R1].</li>
+      <li><strong>[R7] Tests:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/test/api.test.js">api.test.js</a> and <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/test/workflow.test.js">workflow.test.js</a>.</li>
+      <li><strong>[R8] Containers:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/docker-compose.yml">Compose</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/Dockerfile">client Dockerfile</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/Dockerfile">server Dockerfile</a>, <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/nginx.conf">Nginx config</a>.</li>
+      <li><strong>[R9] Repository documentation:</strong> <code>docs/architecture.md</code>, <code>docs/api-documentation.md</code>, <code>docs/database-schema.md</code>, and <code>docs/development-workflow.md</code> at [R1]. Used as secondary context; implementation claims were checked against source.</li>
+    </ol>
+    <p class="footer-note">Source analysis is pinned to commit 6647f6b. Repository contents may change. No local checkout, application modification, build, test, or Code0-generated analysis is represented here.</p>
+  </main>
+</body>
+</html>

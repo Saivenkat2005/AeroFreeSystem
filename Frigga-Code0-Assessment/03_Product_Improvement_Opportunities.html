@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code0 Product Improvement Opportunities</title>
+  <style>
+    :root{--navy:#14213d;--navy2:#20345e;--indigo:#5967c8;--pale:#eef0ff;--ink:#263248;--muted:#647086;--line:#dce2ed;--wash:#f5f7fb;--green:#27765e;--amber:#926413}
+    @page{
+      size:A4;margin:19mm 16mm 18mm;
+      @top-left{content:"FRIGGA CLOUD LABS  /  CODE0 ASSESSMENT";color:#647086;font:8pt Inter,Aptos,"Segoe UI",sans-serif;letter-spacing:.08em}
+      @top-right{content:"PRODUCT OPPORTUNITIES";color:#647086;font:8pt Inter,Aptos,"Segoe UI",sans-serif}
+      @bottom-left{content:"BANDARU SAI VENKAT RAM  •  HYPOTHESES REQUIRE VALIDATION";color:#647086;font:8pt Inter,Aptos,"Segoe UI",sans-serif}
+      @bottom-right{content:"Page " counter(page);color:#647086;font:8pt Inter,Aptos,"Segoe UI",sans-serif}
+    }
+    *{box-sizing:border-box}html{font-family:Inter,Aptos,"Segoe UI",Arial,sans-serif;font-size:9.8pt;line-height:1.46;color:var(--ink)}body{margin:0}
+    a{color:#3448a5;text-decoration:none;overflow-wrap:anywhere}h1,h2,h3{color:var(--navy);line-height:1.2}
+    h1{font-size:27pt;margin:0 0 10pt;letter-spacing:-.025em}h2{font-size:16.5pt;margin:22pt 0 8pt;padding-bottom:5pt;border-bottom:1px solid var(--line);break-after:avoid}
+    h3{font-size:11.2pt;margin:15pt 0 5pt;break-after:avoid}p{margin:5pt 0 8pt}ul,ol{padding-left:19pt;margin:5pt 0 10pt}li{margin:3pt 0}
+    .cover{min-height:253mm;display:flex;flex-direction:column;justify-content:space-between;padding:18mm 13mm 12mm;background:linear-gradient(150deg,#14213d,#20345e 65%,#5363bd);color:#fff;page-break-after:always}
+    .cover h1,.cover h2,.cover p{color:#fff;border:0}.eyebrow{color:#c9d0ff!important;text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:9pt}
+    .cover-title{margin-top:37mm;max-width:155mm}.cover-title h1{font-size:34pt}.cover-title p{font-size:12.5pt;color:#e2e8fa;max-width:138mm}
+    .cover-rule{height:3px;width:28mm;background:#949ff4;margin:17pt 0}.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:12pt 25pt;max-width:155mm;border-top:1px solid #ffffff55;padding-top:15pt}
+    .cover-meta span{display:block;color:#c9d0ff;font-size:8pt;text-transform:uppercase;letter-spacing:.08em}.cover-meta strong{display:block;margin-top:3pt;color:#fff;font-size:9.5pt}.cover-foot{font-size:8.5pt;color:#d1d9ee}
+    .toc{page-break-after:always}.toc li{padding:2pt 0}.lead{color:var(--navy2);font-size:11.5pt}.callout{border-left:3px solid var(--indigo);padding:9pt 12pt;margin:11pt 0;background:var(--pale)}
+    .warning{border-left-color:#c28925;background:#fff8e9}.tag{display:inline-block;padding:2pt 6pt;border-radius:9pt;background:#eef0ff;color:#3448a5;font-size:7.8pt;font-weight:700}
+    table{width:100%;border-collapse:collapse;margin:8pt 0 13pt;font-size:8.15pt;line-height:1.32}th{background:var(--navy);color:#fff;text-align:left}th,td{padding:5.5pt 6pt;border:1px solid var(--line);vertical-align:top}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f7f8fc}
+    .opportunity{border:1px solid var(--line);border-left:4px solid var(--indigo);border-radius:5px;padding:9pt 11pt;margin:11pt 0;break-inside:avoid}
+    .opportunity h3{margin:0 0 6pt;font-size:11.3pt}.score{float:right;color:#3448a5;font-size:8.3pt;font-weight:700;background:var(--pale);padding:3pt 6pt;border-radius:8pt}
+    .label{font-weight:700;color:var(--navy)}.matrix{font-size:8.5pt}.matrix td{text-align:center}.matrix td:first-child{text-align:left;font-weight:700;background:#f1f3f8}.score-cell{font-weight:700;color:#263f99}
+    .small{font-size:8.3pt}.muted{color:var(--muted)}.source-list li{margin-bottom:5pt}.footer-note{color:var(--muted);border-top:1px solid var(--line);padding-top:8pt;margin-top:18pt;font-size:8pt}
+    @media print{.cover{min-height:253mm}h2,h3{break-after:avoid}thead{display:table-header-group}.opportunity{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <p class="eyebrow">Frigga Cloud Labs · Product Management Intern Assessment</p>
+      <div class="cover-title">
+        <h1>Code0 Product<br>Improvement Opportunities</h1>
+        <div class="cover-rule"></div>
+        <p>Twelve developer-workflow opportunities, prioritized by explicit impact and feasibility assumptions and grounded in a pinned repository review.</p>
+      </div>
+    </div>
+    <div>
+      <div class="cover-meta">
+        <div><span>Candidate</span><strong>BANDARU SAI VENKAT RAM</strong></div>
+        <div><span>Company / product</span><strong>Frigga Cloud Labs · Code0</strong></div>
+        <div><span>Repository evidence</span><strong>AeroFreeSystem · DevFlow feature branch</strong></div>
+        <div><span>Source baseline</span><strong>6647f6b6f940659a38e09bd16bc89a5420c47461</strong></div>
+      </div>
+      <p class="cover-foot">Scores are initial product judgments, not user research findings. No interviews, adoption statistics, or Code0 answer-quality results are claimed.</p>
+    </div>
+  </section>
+
+  <section class="toc">
+    <p class="eyebrow">Contents</p><h1>Report guide</h1>
+    <ol>
+      <li><a href="#summary">Executive summary and evidence key</a></li>
+      <li><a href="#scoring">Scoring and prioritization framework</a></li>
+      <li><a href="#table">Opportunity prioritization table</a></li>
+      <li><a href="#matrix">Impact versus feasibility matrix</a></li>
+      <li><a href="#detail">Detailed assessment of 12 opportunities</a></li>
+      <li><a href="#shortlist">High-priority shortlist and top-three rationale</a></li>
+      <li><a href="#validation">Validation plan and sources</a></li>
+    </ol>
+    <div class="callout warning"><strong>Evidence boundary.</strong> Repository evidence identifies real code structures and documentation conditions. It does not prove that developers experienced a pain point or that Code0 lacks a capability. All proposed investments are hypotheses until validated.</div>
+  </section>
+
+  <main>
+    <h2 id="summary">1. Executive Summary and Evidence Key</h2>
+    <p class="lead">The strongest opportunities are to make Code0’s repository context more actionable: trace a request through API layers, preview cross-file change impact, and connect likely changes to tests and uncovered risk.</p>
+    <p>The analyzed source snapshot is the public AeroFreeSystem branch <code>copilot/featuredevflow-project-collaboration-platform</code> at commit <code>6647f6b</code>. It contains a React/Express/MongoDB collaboration application. A task-creation workflow spans a page component, Axios wrapper, route, controller, service, several models, validators, and side-effect helpers. The test suite includes API boundary checks and an optional Mongo-backed collaboration flow. The repository’s default <code>main</code> branch contains only the project-title README, while the implementation is on the feature branch.</p>
+    <p>The Code0 Marketplace listing already describes Code Graph, Feature Mapping, context-aware chat, multi-repository context, Git Workspace, plans/tasks, and agent workflows. Recommendations below therefore focus on deeper workflow support, evidence transparency, prioritization, and validation—not on claiming those advertised capabilities are absent. No Code0 Q&amp;A answer was captured for this repository.</p>
+    <div class="callout">
+      <strong>Evidence labels</strong>
+      <ul>
+        <li><span class="tag">[R] Repository fact</span> directly visible in the pinned AeroFreeSystem source/tree/docs.</li>
+        <li><span class="tag">[M] Marketplace description</span> vendor-described current product capability; not independently performance-tested.</li>
+        <li><span class="tag">[H] Hypothesis</span> likely developer problem or product intervention requiring interviews, usability tests, or telemetry validation.</li>
+      </ul>
+      Direct evidence supports the examples and feasibility assessment. Every user-impact claim remains a hypothesis until validated with target users.
+    </div>
+
+    <h2 id="scoring">2. Scoring and Prioritization Framework</h2>
+    <p><strong>Impact (1–5):</strong> expected reduction in developer effort/risk if the problem is real. <strong>Feasibility (1–5):</strong> likely ability to deliver a useful first increment using available code indexing, static analysis, tests, and existing product surfaces. <strong>Priority Score = Impact × Feasibility.</strong> Scores are directional PM judgments, not measured outcomes.</p>
+    <table><thead><tr><th>Priority score</th><th>Interpretation</th><th>Suggested action</th></tr></thead><tbody>
+      <tr><td>20–25</td><td>High initial opportunity</td><td>Prototype a narrow workflow and validate with developers using real repositories.</td></tr>
+      <tr><td>15–19</td><td>Promising next tier</td><td>Research user frequency and test differentiation from current Code0 features.</td></tr>
+      <tr><td>10–14</td><td>Targeted / dependent</td><td>Refine scope, validate prerequisites, and sequence behind foundational work.</td></tr>
+      <tr><td>1–9</td><td>Exploratory</td><td>Keep in discovery until a high-confidence user problem or enabling capability emerges.</td></tr>
+    </tbody></table>
+
+    <h2 id="table">3. Opportunity Prioritization Table</h2>
+    <table><thead><tr><th>#</th><th>Opportunity</th><th>Impact</th><th>Feasibility</th><th>Score</th><th>Priority</th><th>Complexity</th><th>Evidence status</th></tr></thead><tbody>
+      <tr><td>3</td><td>Cross-File Change Impact Analysis</td><td>5</td><td>4</td><td class="score-cell">20</td><td>High</td><td>High</td><td>[R] multi-layer flow; [H] pain</td></tr>
+      <tr><td>4</td><td>Intelligent API Flow Tracing</td><td>5</td><td>4</td><td class="score-cell">20</td><td>High</td><td>Medium–High</td><td>[R] concrete routes and layers; [M] Feature Mapping category; [H] pain</td></tr>
+      <tr><td>8</td><td>Test Coverage and Risk Explorer</td><td>5</td><td>4</td><td class="score-cell">20</td><td>High</td><td>High</td><td>[R] test shape; [H] risk utility</td></tr>
+      <tr><td>2</td><td>AI-Powered Developer Onboarding</td><td>4</td><td>4</td><td class="score-cell">16</td><td>Next</td><td>Medium</td><td>[R] branch/readme condition; [H] onboarding pain</td></tr>
+      <tr><td>10</td><td>Architecture Change Detection</td><td>4</td><td>4</td><td class="score-cell">16</td><td>Next</td><td>High</td><td>[R] branch divergence; [M] Git Workspace; [H] demand</td></tr>
+      <tr><td>12</td><td>Natural Language Codebase Search</td><td>4</td><td>4</td><td class="score-cell">16</td><td>Next</td><td>Medium</td><td>[M] context-aware chat; [H] search refinement</td></tr>
+      <tr><td>1</td><td>Interactive Codebase Dependency Graph</td><td>4</td><td>3</td><td class="score-cell">12</td><td>Validate</td><td>High</td><td>[M] Code Graph already described; [H] deeper graph use</td></tr>
+      <tr><td>5</td><td>Context-Aware Debugging Assistant</td><td>4</td><td>3</td><td class="score-cell">12</td><td>Validate</td><td>High</td><td>[R] app/test layers; [H] debugging pain</td></tr>
+      <tr><td>7</td><td>Automated Technical Documentation</td><td>3</td><td>4</td><td class="score-cell">12</td><td>Validate</td><td>Medium</td><td>[R] docs now exist on feature branch; [H] drift/maintenance pain</td></tr>
+      <tr><td>6</td><td>Codebase Knowledge Memory</td><td>3</td><td>3</td><td class="score-cell">9</td><td>Exploratory</td><td>Medium</td><td>[M] repository conversations described; [H] persistent memory need</td></tr>
+      <tr><td>9</td><td>AI Agent Context and Activity Monitor</td><td>3</td><td>3</td><td class="score-cell">9</td><td>Exploratory</td><td>Medium</td><td>[M] agents/plans described; [H] observability gap</td></tr>
+      <tr><td>11</td><td>Pull Request Impact Prediction</td><td>4</td><td>2</td><td class="score-cell">8</td><td>Exploratory</td><td>Very high</td><td>[R] Git workflow exists; [H] prediction quality/demand</td></tr>
+    </tbody></table>
+
+    <h2 id="matrix">4. Impact versus Feasibility Matrix</h2>
+    <table class="matrix"><thead><tr><th>Impact ↓ / Feasibility →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+      <tr><td>5 — very high</td><td>—</td><td>—</td><td>—</td><td class="score-cell">3, 4, 8</td><td>—</td></tr>
+      <tr><td>4 — high</td><td>—</td><td>11</td><td>5</td><td class="score-cell">2, 10, 12</td><td>—</td></tr>
+      <tr><td>3 — moderate</td><td>—</td><td>—</td><td>6, 9</td><td>7</td><td>—</td></tr>
+      <tr><td>2 — limited</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>1 — low</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody></table>
+    <p class="small muted">Numbers map to opportunity IDs. Placement reflects estimated first-version feasibility, not validated delivery effort or demand.</p>
+
+    <h2 id="detail">5. Detailed Assessment of 12 Opportunities</h2>
+    <div class="opportunity">
+      <span class="score">4 × 3 = 12 · Validate</span><h3>1. Interactive Codebase Dependency Graph</h3>
+      <p><span class="label">Problem / root cause:</span> Developers may see a graph but still struggle to answer “what depends on this?” if graph nodes lack useful filters, symbol-to-file navigation, or edge provenance. <span class="tag">[M]</span> Code0 already describes a Code Graph; this proposal is an enhancement, not a claim that no graph exists.</p>
+      <p><span class="label">Scenario / target:</span> A maintainer changing a shared task model needs to inspect its consumers across the UI, API, and tests. Primary users: developers, tech leads, and agents exploring unfamiliar systems.</p>
+      <p><span class="label">Solution / benefit:</span> Add filters by repository, language, route, symbol, and test; explain why each edge exists; click through to source; allow “upstream/downstream” traversal. This could shorten navigation and reduce missed dependants if user research confirms the pain.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Reuse indexed graph data; add edge provenance, filtering, and navigation. Depends on parser/index quality and scalable graph UI. <strong>High complexity</strong> because large graphs need useful summarization. <span class="tag">[H]</span> Validate graph tasks and current Code Graph usage.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">4 × 4 = 16 · Next</span><h3>2. AI-Powered Developer Onboarding</h3>
+      <p><span class="label">Problem / root cause:</span> New contributors may not know which branch contains the application, how modules fit together, or what setup path to follow. <span class="tag">[R]</span> In this repository snapshot, <code>main</code> contains only a title README while a feature branch contains the DevFlow implementation and setup docs. This is a verified repository condition, not proof of actual user confusion.</p>
+      <p><span class="label">Scenario / target:</span> A new engineer opens the default branch and cannot find the app, or joins a team and needs a first task. Target users: new hires, rotation engineers, external contributors, and coding agents.</p>
+      <p><span class="label">Solution / benefit:</span> Generate a guided, source-linked repository orientation: active branches, entry points, run/test commands, domain map, and “first safe task” suggestions. Flag branch/README mismatches and show the commit each statement describes. Benefit hypothesis: faster time to first useful change.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Build on repository indexing, branch metadata, and source-grounded summaries. Depends on freshness detection and links tied to a specific ref. <strong>Medium complexity</strong> for an MVP. <span class="tag">[H]</span> Interview new-to-repo developers; test whether the guide beats existing README/onboarding docs.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">5 × 4 = 20 · High</span><h3>3. Cross-File Change Impact Analysis</h3>
+      <p><span class="label">Problem / root cause:</span> A local edit can affect multiple callers, data relationships, routes, UI consumers, and tests; these relationships are distributed across files. <span class="tag">[R]</span> DevFlow task creation spans a React page, Axios client, Express route/controller, task service, validators, Mongoose models, and notification/activity side effects.</p>
+      <p><span class="label">Scenario / target:</span> A developer changes task assignment rules and wants to know which behaviors and files to inspect before coding. Target users: feature engineers, maintainers, reviewers, and AI agents.</p>
+      <p><span class="label">Solution / benefit:</span> Given a proposed change, return a ranked impact map grouped into direct callers, data/model consumers, API contracts, side effects, and relevant tests. Every item must link to source and distinguish static dependency from semantic inference. Benefit hypothesis: fewer missed changes and faster review preparation.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Combine code graph, symbol/reference indexing, API contracts, and test-name/source association. Depends on language-aware indexing and confidence/provenance display. <strong>High complexity</strong>; start with a single-repo, symbol-scoped preview. <span class="tag">[H]</span> Validate precision and recall on real change tasks; false positives can erode trust.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">5 × 4 = 20 · High</span><h3>4. Intelligent API Flow Tracing</h3>
+      <p><span class="label">Problem / root cause:</span> Understanding an endpoint often requires manually joining frontend calls, shared HTTP configuration, route middleware, controllers, services, validation, models, and side effects. <span class="tag">[R]</span> DevFlow has these layers and multiple route groups.</p>
+      <p><span class="label">Scenario / target:</span> A developer investigates <code>POST /workspaces/:workspaceId/tasks</code> and needs to see the browser submit, token attachment, auth gate, Zod validation, workspace membership check, project lookup, Task write, notification, and activity log. Target users: backend/full-stack developers and reviewers.</p>
+      <p><span class="label">Solution / benefit:</span> Provide an endpoint-first trace with ordered steps, file/symbol citations, input/output shape, guards, persistence writes, and error branches. Allow toggling “include frontend caller,” “include authorization,” and “include tests.” Benefit hypothesis: less manual API archaeology and fewer mistaken assumptions.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Use route registration, static call graph, schema/model references, and repository search. Depends on framework adapters and citation grounding. <strong>Medium–high complexity</strong>; begin with Express/React. <span class="tag">[M]</span> Feature Mapping is already advertised, so differentiate through endpoint-specific semantics and trace verification. <span class="tag">[H]</span> Validate accuracy against manually traced flows.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">4 × 3 = 12 · Validate</span><h3>5. Context-Aware Debugging Assistant</h3>
+      <p><span class="label">Problem / root cause:</span> A stack trace or failing request is hard to connect to repository-specific call paths, config, and tests. <span class="tag">[H]</span> The repository has shared Express error handling and an API test suite, but no debugging session or failure evidence was observed.</p>
+      <p><span class="label">Scenario / target:</span> A developer pastes a failing endpoint response and asks which validation, authorization, or persistence path could produce it. Target users: developers on call, maintainers, and agents.</p>
+      <p><span class="label">Solution / benefit:</span> Correlate an error/stack trace with likely code paths, relevant config, recent changes, and tests; show competing hypotheses and confidence rather than a single asserted cause. Benefit hypothesis: shorter investigation time.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Needs safe log/trace ingestion, symbol indexing, environment redaction, and test discovery. <strong>High complexity</strong>; telemetry and secrets handling add risk. <span class="tag">[H]</span> Validate using synthetic, sanitized failures before real incidents.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">3 × 3 = 9 · Exploratory</span><h3>6. Codebase Knowledge Memory</h3>
+      <p><span class="label">Problem / root cause:</span> Teams may repeatedly explain conventions, domain decisions, and known constraints across sessions. <span class="tag">[M]</span> The listing describes per-repository conversations; this does not establish whether durable team knowledge is missing.</p>
+      <p><span class="label">Scenario / target:</span> A maintainer wants an agent to remember that workspace invites only accept registered users and email delivery is not implemented. Target users: recurring contributors and coding agents.</p>
+      <p><span class="label">Solution / benefit:</span> Let users approve concise, source-linked facts with owner, timestamp, expiry/review date, and repository/ref scope. Clearly separate user-authored decisions from code-inferred facts. Benefit hypothesis: less repeated context and fewer stale assumptions.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Requires memory lifecycle, consent, version/ref invalidation, access control, and conflict resolution. <strong>Medium complexity</strong>. <span class="tag">[H]</span> Validate trust, privacy expectations, and memory freshness before implementation.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">3 × 4 = 12 · Validate</span><h3>7. Automated Technical Documentation</h3>
+      <p><span class="label">Problem / root cause:</span> Architecture and setup docs can become stale as source changes. <span class="tag">[R]</span> The feature branch now includes architecture/API/schema/workflow docs; no documentation drift was measured in this assessment.</p>
+      <p><span class="label">Scenario / target:</span> A pull request adds a route or model and maintainers need to update the API or data-model guide. Target users: maintainers, technical writers, and reviewers.</p>
+      <p><span class="label">Solution / benefit:</span> Suggest a source-anchored documentation diff when route/model/entry-point structure changes, with a reviewer checklist and explicit unchanged sections. Benefit hypothesis: docs remain useful with less manual overhead.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Detect structural changes and map them to doc sections; generate suggestions rather than overwrite docs. <strong>Medium complexity</strong>. <span class="tag">[H]</span> Measure edit acceptance and stale-doc reduction in a pilot.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">5 × 4 = 20 · High</span><h3>8. Test Coverage and Risk Explorer</h3>
+      <p><span class="label">Problem / root cause:</span> Developers may not know which tests cover a behavior or where meaningful gaps exist. <span class="tag">[R]</span> This snapshot has four API boundary tests and one optional Mongo-backed workflow test; no frontend test harness is declared.</p>
+      <p><span class="label">Scenario / target:</span> A change to workspace authorization needs a test plan that includes owner/admin/member/outsider paths and relevant UI states. Target users: feature developers, QA, reviewers, and agents.</p>
+      <p><span class="label">Solution / benefit:</span> Map changed symbols/endpoints to existing tests, show which branches and outcomes are exercised, identify untested high-impact paths, and suggest focused test cases. Never equate “not covered” with “bug.” Benefit hypothesis: more targeted validation and fewer test omissions.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Combine test discovery, coverage reports where available, static path mapping, and route/model context. Depends on language/test-runner adapters and trustworthy coverage ingestion. <strong>High complexity</strong>; MVP can begin with file/test references. <span class="tag">[H]</span> Validate whether recommendations are actionable and not noisy.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">3 × 3 = 9 · Exploratory</span><h3>9. AI Agent Context and Activity Monitor</h3>
+      <p><span class="label">Problem / root cause:</span> Developers may be unsure what repository context an agent received, which files it relied on, and where a plan changed. <span class="tag">[M]</span> The listing describes local coding-agent CLIs, plans/tasks, and execution; actual context visibility was not tested.</p>
+      <p><span class="label">Scenario / target:</span> A reviewer wants to understand why an agent edited a controller without the related validator. Target users: agent-assisted developers, reviewers, and engineering leads.</p>
+      <p><span class="label">Solution / benefit:</span> Show context sources, selected repository/ref, cited files, task status, plan revisions, approvals, and tool outcomes in a compact, exportable timeline. Benefit hypothesis: better oversight and easier debugging of agent work.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Requires consistent telemetry across supported agent CLIs, privacy controls, and session correlation. <strong>Medium complexity</strong> for a basic activity view; broad agent parity is harder. <span class="tag">[H]</span> Validate the minimum useful visibility without collecting sensitive prompts unnecessarily.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">4 × 4 = 16 · Next</span><h3>10. Architecture Change Detection</h3>
+      <p><span class="label">Problem / root cause:</span> Branch or release changes can alter module boundaries and repository entry points without an obvious summary. <span class="tag">[R]</span> The inspected default branch has only a title README while the feature branch contains the application; this is a concrete branch-level structural difference.</p>
+      <p><span class="label">Scenario / target:</span> A contributor opens a repository and needs to know whether the default branch is intentionally empty, behind, or unrelated to the implementation branch. Target users: maintainers, new contributors, and reviewers.</p>
+      <p><span class="label">Solution / benefit:</span> Compare branch snapshots semantically: added/removed modules, routes, models, ownership changes, and documentation drift. Surface branch baseline and commit provenance next to each graph. Benefit hypothesis: fewer wrong-branch assumptions and faster release review.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Build atop Git branch/diff context and indexed architecture graphs. <strong>High complexity</strong> for semantic equivalence and rename handling, though a branch inventory MVP is feasible. <span class="tag">[M]</span> Git Workspace already advertises branch/diff features; add architecture-aware comparison rather than duplicate file diffs. <span class="tag">[H]</span> Validate the one-repository case is a recurring problem.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">4 × 2 = 8 · Exploratory</span><h3>11. Pull Request Impact Prediction</h3>
+      <p><span class="label">Problem / root cause:</span> Reviewers may miss affected consumers or regressions when a PR changes shared code. <span class="tag">[H]</span> No pull request or CI workflow was observed in the inspected repository snapshot.</p>
+      <p><span class="label">Scenario / target:</span> A PR changes task status semantics and reviewers need likely impacted screens, API contracts, and tests. Target users: maintainers, reviewers, release managers.</p>
+      <p><span class="label">Solution / benefit:</span> Generate a review-time impact brief from changed files, dependency graph, tests, ownership, and branch baseline; label confidence and avoid presenting predictions as guarantees. Benefit hypothesis: better review focus and earlier detection.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Requires GitHub/PR integration, reliable change impact, test coverage mapping, and permission handling. <strong>Very high complexity</strong>; prediction quality and false reassurance are major risks. <span class="tag">[H]</span> Prototype as a source-linked checklist before automated risk scoring.</p>
+    </div>
+    <div class="opportunity">
+      <span class="score">4 × 4 = 16 · Next</span><h3>12. Natural Language Codebase Search</h3>
+      <p><span class="label">Problem / root cause:</span> Developers may phrase a question in domain language while code uses different names, and a conversational summary may not surface the best exact files. <span class="tag">[M]</span> Context-aware chat is already described in the listing; this proposal refines retrieval and evidence presentation.</p>
+      <p><span class="label">Scenario / target:</span> A developer asks “where do we stop a non-member from seeing a workspace?” and wants the exact membership check, routes that use it, and related tests. Target users: developers and coding agents.</p>
+      <p><span class="label">Solution / benefit:</span> Return ranked source hits with symbols, snippets, branch/commit, and why each result matched; provide filters for path, language, repository, and symbol type. Let users open a trace from search results. Benefit hypothesis: fewer follow-up searches and more verifiable answers.</p>
+      <p><span class="label">Feasibility / dependencies / complexity:</span> Uses code indexing, lexical/semantic retrieval, symbol metadata, and UI navigation. <strong>Medium complexity</strong>; deduplication and ref freshness matter. <span class="tag">[H]</span> Compare task completion and citation utility against current Code0 chat/search experience before prioritizing.</p>
+    </div>
+
+    <h2 id="shortlist">6. High-Priority Shortlist and Top-Three Rationale</h2>
+    <h3>Recommended first validation set</h3>
+    <ol>
+      <li><strong>Cross-File Change Impact Analysis (#3, score 20):</strong> addresses a high-cost pre-change question and maps directly to the repository’s multi-layer task flow. A source-cited impact preview can be prototyped without automatically editing code.</li>
+      <li><strong>Intelligent API Flow Tracing (#4, score 20):</strong> gives a concrete, bounded developer job—trace one endpoint—and can be evaluated against a manually verified route/controller/service/model path. It complements, rather than replaces, the advertised Feature Mapping capability.</li>
+      <li><strong>Test Coverage and Risk Explorer (#8, score 20):</strong> turns source context into validation guidance and addresses visible test-surface limits in this example. Start with test discovery and coverage transparency; avoid unsupported probabilistic risk claims.</li>
+    </ol>
+    <p>These are the highest combined scores, not proven top user needs. The scores should change if discovery interviews, observed task studies, or Code0 product telemetry contradict the assumptions.</p>
+    <h3>Why not prioritize all listed features as new?</h3>
+    <p>The Marketplace already describes Code Graph, Feature Mapping, Git Workspace, context-aware chat, plans/tasks, and coding-agent workflows. A credible roadmap should first test depth, accuracy, transparency, and integration gaps in these workflows. It should not ship a duplicate feature label merely because the candidate list includes it.</p>
+
+    <h2 id="validation">7. Validation Plan and Sources</h2>
+    <ol>
+      <li>Recruit a small, clearly described set of developers who recently joined an unfamiliar repository; do not generalize from a convenience sample.</li>
+      <li>Give participants a pinned, unfamiliar repository and bounded tasks: locate a route’s implementation, trace an endpoint, estimate files affected by a change, and identify relevant tests.</li>
+      <li>Compare their normal workflow with Code0-assisted workflow; record task completion, verification effort, missed dependencies, and confidence calibration. Do not invent targets before baseline measurement.</li>
+      <li>For every Code0 answer, preserve prompt/response, selected repo/branch/commit, sources, and independently verified claims.</li>
+      <li>Test false positives and stale context explicitly; treat source provenance and uncertainty as product requirements.</li>
+      <li>Re-score impact/feasibility using observed evidence and delivery constraints before committing to a roadmap.</li>
+    </ol>
+    <ol class="source-list small">
+      <li><strong>[R1] AeroFreeSystem source snapshot:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/tree/6647f6b6f940659a38e09bd16bc89a5420c47461">feature branch commit 6647f6b6f940659a38e09bd16bc89a5420c47461</a>.</li>
+      <li><strong>[R2] README and repository setup/test details:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/README.md">README.md</a>.</li>
+      <li><strong>[R3] API flow evidence:</strong> client <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/App.jsx">App.jsx</a> and <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/client/src/api.js">api.js</a>; server <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/src/routes/index.js">routes/index.js</a>, task controller/service, validators, and models.</li>
+      <li><strong>[R4] Test evidence:</strong> <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/test/api.test.js">api.test.js</a> and <a href="https://github.com/Saivenkat2005/AeroFreeSystem/blob/6647f6b6f940659a38e09bd16bc89a5420c47461/server/test/workflow.test.js">workflow.test.js</a>.</li>
+      <li><strong>[M1] Official Code0 Marketplace description:</strong> <a href="https://marketplace.visualstudio.com/items?itemName=frigga.code0">Code0 / CodeZero for VS Code</a>. Capability names are treated as vendor-described, not as evaluated performance.</li>
+    </ol>
+    <p class="footer-note">No user interviews, usability sessions, adoption data, or Code0 answer-quality measures were conducted for this report. All improvement proposals remain hypotheses; repository facts are cited separately from product claims.</p>
+  </main>
+</body>
+</html>
