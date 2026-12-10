@@ -17,12 +17,12 @@ export async function index(req, res) {
 
 export async function create(req, res) {
   const workspace = await createWorkspace(req.user.id, validate(workspaceSchema, req.body));
-  return res.status(201).json({ success: true, data: { workspace } });
+  return res.status(201).json({ success: true, data: { workspace: { ...workspace.toObject(), role: 'owner' } } });
 }
 
 export async function show(req, res) {
-  const { workspace } = await getWorkspaceAccess(req.params.workspaceId, req.user.id);
-  return res.json({ success: true, data: { workspace } });
+  const { workspace, membership } = await getWorkspaceAccess(req.params.workspaceId, req.user.id);
+  return res.json({ success: true, data: { workspace: { ...workspace.toObject(), role: membership.role } } });
 }
 
 export async function update(req, res) {

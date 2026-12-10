@@ -24,8 +24,11 @@ export async function requireWorkspaceAdmin(workspaceId, userId) {
 }
 
 export async function listWorkspaces(userId) {
-  const memberships = await WorkspaceMember.find({ user: userId }).select('workspace');
-  return Workspace.find({ _id: { $in: memberships.map(({ workspace }) => workspace) } }).sort({ createdAt: -1 });
+  const memberships = await WorkspaceMember.find({ user: userId }).select('workspace role');
+  const roles = new Map(memberships.map(({ workspace, role }) => [workspace.toString(), role]));
+  const workspaces = await Workspace.find({ _id: { $in: memberships.map(({ workspace }) => workspace) } })
+    .sort({ createdAt: -1 });
+  return workspaces.map((workspace) => ({ ...workspace.toObject(), role: roles.get(workspace._id.toString()) }));
 }
 
 export async function createWorkspace(userId, data) {

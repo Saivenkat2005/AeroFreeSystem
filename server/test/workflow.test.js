@@ -5,6 +5,8 @@ import request from 'supertest';
 import app from '../src/app.js';
 import Task from '../src/models/Task.js';
 import WorkspaceMember from '../src/models/WorkspaceMember.js';
+import Comment from '../src/models/Comment.js';
+import Workspace from '../src/models/Workspace.js';
 
 const mongoUri = process.env.MONGODB_TEST_URI;
 
@@ -41,6 +43,8 @@ if (mongoUri) {
       .set('Authorization', ownerHeader).send({ name: 'Launch team' });
     assert.equal(workspaceResponse.status, 201);
     const workspaceId = workspaceResponse.body.data.workspace._id;
+    const workspaceList = await request(app).get('/api/workspaces').set('Authorization', ownerHeader);
+    assert.equal(workspaceList.body.data.workspaces[0].role, 'owner');
 
     const invite = await request(app).post(`/api/workspaces/${workspaceId}/members`)
       .set('Authorization', ownerHeader)
@@ -48,6 +52,8 @@ if (mongoUri) {
     assert.equal(invite.status, 201);
     assert.equal(invite.body.data.member.role, 'member');
     assert.equal(await WorkspaceMember.countDocuments({ workspace: workspaceId }), 2);
+    const memberWorkspaceList = await request(app).get('/api/workspaces').set('Authorization', memberHeader);
+    assert.equal(memberWorkspaceList.body.data.workspaces[0].role, 'member');
 
     const projectResponse = await request(app).post(`/api/workspaces/${workspaceId}/projects`)
       .set('Authorization', ownerHeader)
@@ -108,6 +114,21 @@ if (mongoUri) {
       .set('Authorization', ownerHeader)
       .send({ title: 'Restricted assignment', project: projectId, assignee: outsider.body.data.user.id });
     assert.equal(invalidAssignee.status, 400);
+
+    const projectUpdate = await request(app).patch(`/api/workspaces/${workspaceId}/projects/${projectId}`)
+      .set('Authorization', ownerHeader).send({ name: 'Launch project' });
+    assert.equal(projectUpdate.status, 200);
+    const projectDelete = await request(app).delete(`/api/workspaces/${workspaceId}/projects/${projectId}`)
+      .set('Authorization', ownerHeader);
+    assert.equal(projectDelete.status, 200);
+    assert.equal(await Task.countDocuments({ _id: taskId }), 0);
+    assert.equal(await Comment.countDocuments({ task: taskId }), 0);
+
+    const workspaceDelete = await request(app).delete(`/api/workspaces/${workspaceId}`)
+      .set('Authorization', ownerHeader);
+    assert.equal(workspaceDelete.status, 200);
+    assert.equal(await WorkspaceMember.countDocuments({ workspace: workspaceId }), 0);
+    assert.equal(await Workspace.countDocuments({ _id: workspaceId }), 0);
   });
 } else {
   test('members collaborate on workspace projects with scoped task assignments', { skip: 'Set MONGODB_TEST_URI to run database integration tests' }, () => {});

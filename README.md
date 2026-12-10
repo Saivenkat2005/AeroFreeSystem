@@ -6,8 +6,8 @@ DevFlow is a full-stack project and team collaboration platform built around wor
 
 - Account registration, login, signed JWT sessions, and password hashing with bcrypt.
 - Workspaces with owner, admin, and member roles; admins can add existing DevFlow accounts.
-- Projects with status, due dates, and completion progress calculated from their tasks.
-- Tasks with status, priority, deadlines, member assignment, comments, and search/filter/pagination in the API.
+- Projects with editable details, status, due dates, deletion, and completion progress calculated from their tasks.
+- Tasks with editable status/priority/deadline/assignee, deletion, comments, and search/filter/pagination.
 - Assignment and comment notifications, workspace activity, team productivity, and overdue-task metrics.
 - Workspace-scoped authorization, request validation, centralized errors, and security headers.
 - Responsive React screens for the dashboard, projects, task board, team, notifications, analytics, and settings.

@@ -231,25 +231,57 @@ function Projects({ workspace }) {
     try { await api.patch(`/workspaces/${workspace._id}/projects/${project._id}`, { status }); await load(); }
     catch (requestError) { setError(errorMessage(requestError)); }
   }
+  async function updateProject(projectId, data) {
+    try { await api.patch(`/workspaces/${workspace._id}/projects/${projectId}`, data); await load(); return true; }
+    catch (requestError) { setError(errorMessage(requestError)); return false; }
+  }
+  async function deleteProject(project) {
+    if (!window.confirm(`Delete "${project.name}" and all its tasks?`)) return;
+    try { await api.delete(`/workspaces/${workspace._id}/projects/${project._id}`); await load(); }
+    catch (requestError) { setError(errorMessage(requestError)); }
+  }
   return <Page title="Projects" subtitle="Bring related work together and see it through." action={<span className="count-chip">{projects.length} projects</span>}>
     {error && <p className="alert">{error}</p>}
     <section className="panel create-panel"><div className="panel-heading"><div><h2>Create a project</h2><p className="muted">Give your next milestone a clear direction.</p></div></div>
       <form className="inline-form" onSubmit={create}><label>Project name<input required minLength="2" maxLength="120" placeholder="e.g. Website refresh" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label><label>Description<input maxLength="1000" placeholder="What are we working on?" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></label><label>Due date<input type="date" value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} /></label><button className="button button-primary" disabled={busy}>{busy ? 'Creating…' : 'Create project'}</button></form>
     </section>
-    <div className="project-cards">{projects.map((project) => <article className="panel project-card" key={project._id}><div className="project-card-top"><span className="project-badge">{project.name.slice(0, 1).toUpperCase()}</span><select aria-label={`Status for ${project.name}`} value={project.status} onChange={(event) => changeStatus(project, event.target.value)}><option value="active">Active</option><option value="on-hold">On hold</option><option value="completed">Completed</option></select></div><h2>{project.name}</h2><p className="muted">{project.description || 'No description added yet.'}</p><div className="progress-summary"><span>Progress</span><b>{project.progress || 0}%</b></div><div className="progress-track"><span style={{ width: `${project.progress || 0}%` }} /></div><div className="project-meta"><span>{project.completedTaskCount || 0} of {project.taskCount || 0} tasks complete</span><Link to="/app/tasks" className="subtle-link">View tasks →</Link></div></article>)}</div>
+    <div className="project-cards">{projects.map((project) => <ProjectCard key={project._id} project={project} editable={['owner', 'admin'].includes(workspace.role)} onStatus={changeStatus} onUpdate={updateProject} onDelete={deleteProject} />)}</div>
     {!projects.length && <EmptyState title="Your project list is clear" text="Create a project above to start organizing team work." />}
   </Page>;
+}
+
+function ProjectCard({ project, editable, onStatus, onUpdate, onDelete }) {
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState({ name: project.name, description: project.description || '', dueDate: project.dueDate ? new Date(project.dueDate).toISOString().slice(0, 10) : '' });
+  useEffect(() => {
+    setForm({ name: project.name, description: project.description || '', dueDate: project.dueDate ? new Date(project.dueDate).toISOString().slice(0, 10) : '' });
+  }, [project]);
+  async function save(event) {
+    event.preventDefault();
+    if (await onUpdate(project._id, { ...form, dueDate: form.dueDate ? new Date(form.dueDate).toISOString() : null })) {
+      setEditing(false);
+    }
+  }
+  return <article className="panel project-card">
+    <div className="project-card-top"><span className="project-badge">{project.name.slice(0, 1).toUpperCase()}</span><select aria-label={`Status for ${project.name}`} value={project.status} disabled={!editable} onChange={(event) => onStatus(project, event.target.value)}><option value="active">Active</option><option value="on-hold">On hold</option><option value="completed">Completed</option></select></div>
+    {editing ? <form className="project-edit-form" onSubmit={save}><label>Project name<input required minLength="2" maxLength="120" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label><label>Description<input maxLength="1000" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></label><label>Due date<input type="date" value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} /></label><div className="card-actions"><button className="button button-primary">Save</button><button type="button" className="text-button" onClick={() => setEditing(false)}>Cancel</button></div></form> : <><h2>{project.name}</h2><p className="muted">{project.description || 'No description added yet.'}</p><div className="progress-summary"><span>Progress</span><b>{project.progress || 0}%</b></div><div className="progress-track"><span style={{ width: `${project.progress || 0}%` }} /></div><div className="project-meta"><span>{project.completedTaskCount || 0} of {project.taskCount || 0} tasks complete</span><Link to="/app/tasks" className="subtle-link">View tasks →</Link></div>{editable && <div className="card-actions"><button className="text-button" onClick={() => setEditing(true)}>Edit details</button><button className="text-button danger-text" onClick={() => onDelete(project)}>Delete project</button></div>}</>}
+  </article>;
 }
 
 function Tasks({ workspace }) {
   const [tasks, setTasks] = useState([]);
   const [options, setOptions] = useState({ projects: [], members: [] });
   const [form, setForm] = useState({ title: '', project: '', priority: 'medium', assignee: '', dueDate: '' });
+  const [search, setSearch] = useState('');
+  const [projectFilter, setProjectFilter] = useState('');
   const [error, setError] = useState('');
   async function load() {
     try {
+      const filters = new URLSearchParams({ limit: '100' });
+      if (search.trim()) filters.set('search', search.trim());
+      if (projectFilter) filters.set('project', projectFilter);
       const [taskResponse, optionsResponse] = await Promise.all([
-        api.get(`/workspaces/${workspace._id}/tasks?limit=100`),
+        api.get(`/workspaces/${workspace._id}/tasks?${filters}`),
         api.get(`/workspaces/${workspace._id}/task-options`)
       ]);
       setTasks(taskResponse.data.data.tasks);
@@ -263,7 +295,7 @@ function Tasks({ workspace }) {
       }));
     } catch (requestError) { setError(errorMessage(requestError)); }
   }
-  useEffect(() => { load(); }, [workspace._id]);
+  useEffect(() => { load(); }, [workspace._id, search, projectFilter]);
   async function create(event) {
     event.preventDefault();
     try {
@@ -279,7 +311,16 @@ function Tasks({ workspace }) {
     try { await api.patch(`/workspaces/${workspace._id}/tasks/${taskId}`, { status }); await load(); }
     catch (requestError) { setError(errorMessage(requestError)); }
   }
-  return <Page title="Task board" subtitle="Keep small steps visible and momentum moving.">
+  async function updateTask(taskId, data) {
+    try { await api.patch(`/workspaces/${workspace._id}/tasks/${taskId}`, data); await load(); return true; }
+    catch (requestError) { setError(errorMessage(requestError)); return false; }
+  }
+  async function deleteTask(task) {
+    if (!window.confirm(`Delete "${task.title}"?`)) return;
+    try { await api.delete(`/workspaces/${workspace._id}/tasks/${task._id}`); await load(); }
+    catch (requestError) { setError(errorMessage(requestError)); }
+  }
+  return <Page title="Task board" subtitle="Keep small steps visible and momentum moving." action={<div className="task-filters"><input aria-label="Search tasks" placeholder="Search tasks…" value={search} onChange={(event) => setSearch(event.target.value)} /><select aria-label="Filter by project" value={projectFilter} onChange={(event) => setProjectFilter(event.target.value)}><option value="">All projects</option>{options.projects.map((project) => <option value={project._id} key={project._id}>{project.name}</option>)}</select></div>}>
     {error && <p className="alert">{error}</p>}
     {!options.projects.length && <div className="notice">Create a project before adding tasks. <Link to="/app/projects">Go to projects →</Link></div>}
     {options.projects.length > 0 && <section className="panel create-panel"><div className="panel-heading"><div><h2>Add a task</h2><p className="muted">Assign a teammate and set a clear next step.</p></div></div>
@@ -288,15 +329,41 @@ function Tasks({ workspace }) {
     <div className="task-board">{['todo', 'in-progress', 'done'].map((status) => {
       const column = tasks.filter((task) => task.status === status);
       return <section className="task-column" key={status}><div className="column-heading"><span className={`column-dot ${status}`} /><h2>{label(status)}</h2><span className="count-chip">{column.length}</span></div>
-        {column.length ? column.map((task) => <TaskCard task={task} key={task._id} onStatus={updateStatus} />) : <p className="column-empty">Nothing here yet</p>}
+        {column.length ? column.map((task) => <TaskCard task={task} members={options.members} key={task._id} onStatus={updateStatus} onUpdate={updateTask} onDelete={deleteTask} />) : <p className="column-empty">Nothing here yet</p>}
       </section>;
     })}</div>
   </Page>;
 }
 
-function TaskCard({ task, onStatus }) {
+function TaskCard({ task, members, onStatus, onUpdate, onDelete }) {
   const [open, setOpen] = useState(false);
-  return <article className="task-card"><div className="task-card-top"><span className={`priority ${task.priority}`}>{task.priority} priority</span><button className="text-button" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Comments'}</button></div><h3>{task.title}</h3><p className="task-project">{task.project?.name || 'Project'}</p><div className="task-card-bottom"><span className="assignee">{task.assignee ? <><span className="mini-avatar">{initials(task.assignee.name)}</span>{task.assignee.name}</> : 'Unassigned'}</span><select aria-label={`Update status for ${task.title}`} value={task.status} onChange={(event) => onStatus(task._id, event.target.value)}><option value="todo">To do</option><option value="in-progress">In progress</option><option value="done">Done</option></select></div>{open && <TaskComments taskId={task._id} />}</article>;
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState(taskForm(task));
+  useEffect(() => setForm(taskForm(task)), [task]);
+  async function save(event) {
+    event.preventDefault();
+    const saved = await onUpdate(task._id, {
+      ...form,
+      assignee: form.assignee || null,
+      dueDate: form.dueDate ? new Date(form.dueDate).toISOString() : null
+    });
+    if (saved) setEditing(false);
+  }
+  return <article className="task-card">
+    <div className="task-card-top"><span className={`priority ${task.priority}`}>{task.priority} priority</span><div className="task-card-actions"><button className="text-button" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Comments'}</button><button className="text-button" onClick={() => setEditing(!editing)}>{editing ? 'Cancel' : 'Edit'}</button><button className="text-button danger-text" onClick={() => onDelete(task)}>Delete</button></div></div>
+    {editing ? <form className="task-edit-form" onSubmit={save}><label>Title<input required minLength="2" maxLength="200" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} /></label><label>Description<input maxLength="2000" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></label><label>Assignee<select value={form.assignee} onChange={(event) => setForm({ ...form, assignee: event.target.value })}><option value="">Unassigned</option>{members.map((member) => <option value={member.user._id} key={member._id}>{member.user.name}</option>)}</select></label><div className="task-edit-bottom"><label>Priority<select value={form.priority} onChange={(event) => setForm({ ...form, priority: event.target.value })}><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label><label>Due date<input type="date" value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} /></label></div><button className="button button-primary">Save task</button></form> : <><h3>{task.title}</h3><p className="task-project">{task.project?.name || 'Project'}{task.dueDate ? ` · Due ${new Date(task.dueDate).toLocaleDateString()}` : ''}</p><div className="task-card-bottom"><span className="assignee">{task.assignee ? <><span className="mini-avatar">{initials(task.assignee.name)}</span>{task.assignee.name}</> : 'Unassigned'}</span><select aria-label={`Update status for ${task.title}`} value={task.status} onChange={(event) => onStatus(task._id, event.target.value)}><option value="todo">To do</option><option value="in-progress">In progress</option><option value="done">Done</option></select></div></>}
+    {open && <TaskComments taskId={task._id} />}
+  </article>;
+}
+
+function taskForm(task) {
+  return {
+    title: task.title,
+    description: task.description || '',
+    priority: task.priority,
+    assignee: task.assignee?._id || '',
+    dueDate: task.dueDate ? new Date(task.dueDate).toISOString().slice(0, 10) : ''
+  };
 }
 
 function TaskComments({ taskId }) {
@@ -336,10 +403,11 @@ function Team({ workspace }) {
     try { await api.delete(`/workspaces/${workspace._id}/members/${userId}`); await load(); }
     catch (requestError) { setError(errorMessage(requestError)); }
   }
+  const canManage = ['owner', 'admin'].includes(workspace.role);
   return <Page title="Team" subtitle="The people who make this workspace work.">
     {error && <p className="alert">{error}</p>}
-    <section className="panel create-panel"><div className="panel-heading"><div><h2>Invite a teammate</h2><p className="muted">They need an account before you can add them.</p></div></div><form className="inline-form" onSubmit={invite}><label>Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label><label>Role<select value={role} onChange={(event) => setRole(event.target.value)}><option value="member">Member</option><option value="admin">Admin</option></select></label><button className="button button-primary">Add member</button></form></section>
-    <section className="panel"><div className="panel-heading"><div><h2>Workspace members</h2><p className="muted">{members.length} people</p></div></div><div className="member-list">{members.map((member) => <div className="member-row" key={member._id}><span className="avatar">{initials(member.user.name)}</span><div className="member-copy"><b>{member.user.name}</b><small>{member.user.email}</small></div><span className="role-tag">{member.role}</span>{member.role !== 'owner' && <button className="text-button danger-text" onClick={() => remove(member.user._id)}>Remove</button>}</div>)}</div></section>
+    {canManage && <section className="panel create-panel"><div className="panel-heading"><div><h2>Invite a teammate</h2><p className="muted">They need an account before you can add them.</p></div></div><form className="inline-form" onSubmit={invite}><label>Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label><label>Role<select value={role} onChange={(event) => setRole(event.target.value)}><option value="member">Member</option><option value="admin">Admin</option></select></label><button className="button button-primary">Add member</button></form></section>}
+    <section className="panel"><div className="panel-heading"><div><h2>Workspace members</h2><p className="muted">{members.length} people</p></div></div><div className="member-list">{members.map((member) => <div className="member-row" key={member._id}><span className="avatar">{initials(member.user.name)}</span><div className="member-copy"><b>{member.user.name}</b><small>{member.user.email}</small></div><span className="role-tag">{member.role}</span>{canManage && member.role !== 'owner' && <button className="text-button danger-text" onClick={() => remove(member.user._id)}>Remove</button>}</div>)}</div></section>
   </Page>;
 }
 
@@ -371,12 +439,27 @@ function Settings({ workspace, user, onUpdated }) {
   const [description, setDescription] = useState(workspace.description || '');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  useEffect(() => {
+    setName(workspace.name);
+    setDescription(workspace.description || '');
+  }, [workspace._id, workspace.name, workspace.description]);
   async function save(event) {
     event.preventDefault();
     try { await api.patch(`/workspaces/${workspace._id}`, { name, description }); setMessage('Workspace settings saved.'); setError(''); onUpdated(); }
     catch (requestError) { setError(errorMessage(requestError)); setMessage(''); }
   }
-  return <Page title="Settings" subtitle="Manage your profile and workspace details.">{error && <p className="alert">{error}</p>}{message && <p className="success-message">{message}</p>}<section className="panel settings-panel"><div className="panel-heading"><div><h2>Your account</h2><p className="muted">Personal details associated with your account.</p></div></div><div className="settings-person"><span className="avatar large">{initials(user.name)}</span><div><b>{user.name}</b><small>{user.email}</small></div></div></section><section className="panel settings-panel"><div className="panel-heading"><div><h2>Workspace details</h2><p className="muted">Keep your team’s shared space recognizable.</p></div></div><form className="form-stack settings-form" onSubmit={save}><label>Workspace name<input required minLength="2" maxLength="120" value={name} onChange={(event) => setName(event.target.value)} /></label><label>Description<textarea maxLength="500" rows="3" value={description} onChange={(event) => setDescription(event.target.value)} /></label><button className="button button-primary">Save changes</button></form></section></Page>;
+  async function deleteWorkspace() {
+    if (!window.confirm(`Permanently delete "${workspace.name}" and its projects and tasks?`)) return;
+    try {
+      await api.delete(`/workspaces/${workspace._id}`);
+      localStorage.removeItem('devflow-workspace');
+      setMessage('');
+      setError('');
+      await onUpdated();
+    } catch (requestError) { setError(errorMessage(requestError)); }
+  }
+  const canManage = ['owner', 'admin'].includes(workspace.role);
+  return <Page title="Settings" subtitle="Manage your profile and workspace details.">{error && <p className="alert">{error}</p>}{message && <p className="success-message">{message}</p>}<section className="panel settings-panel"><div className="panel-heading"><div><h2>Your account</h2><p className="muted">Personal details associated with your account.</p></div></div><div className="settings-person"><span className="avatar large">{initials(user.name)}</span><div><b>{user.name}</b><small>{user.email}</small></div></div></section><section className="panel settings-panel"><div className="panel-heading"><div><h2>Workspace details</h2><p className="muted">Keep your team’s shared space recognizable.</p></div></div>{canManage ? <form className="form-stack settings-form" onSubmit={save}><label>Workspace name<input required minLength="2" maxLength="120" value={name} onChange={(event) => setName(event.target.value)} /></label><label>Description<textarea maxLength="500" rows="3" value={description} onChange={(event) => setDescription(event.target.value)} /></label><button className="button button-primary">Save changes</button></form> : <p className="muted">Only workspace admins can edit these details.</p>}</section>{workspace.role === 'owner' && <section className="panel danger-zone"><div><h2>Delete workspace</h2><p>This permanently removes all members, projects, tasks, comments, and workspace activity.</p></div><button className="button button-danger" onClick={deleteWorkspace}>Delete workspace</button></section>}</Page>;
 }
 
 function Page({ title, subtitle, action, children }) {

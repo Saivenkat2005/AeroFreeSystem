@@ -39,7 +39,7 @@ Express routes live in `server/src/routes/index.js`. Routes apply shared authent
 
 ## Authorization boundaries
 
-Users can access a workspace only when a `WorkspaceMember` record exists. Owners and admins can update workspace/project settings, invite teammates, and manage members; only the owner can delete a workspace. Task creation, updates, comments, project viewing, and workspace analytics are available to members. Every task and project lookup includes its workspace scope or checks that scope before mutation.
+Users can access a workspace only when a `WorkspaceMember` record exists. Owners and admins can update workspace/project settings, invite teammates, and manage members; only the owner can delete a workspace. Task creation, updates, deletion, comments, project viewing, and workspace analytics are available to members. Every task and project lookup includes its workspace scope or checks that scope before mutation. The client hides workspace/project administration controls from members, while the API remains authoritative for every permission check.
 
 ## Error and configuration handling
 

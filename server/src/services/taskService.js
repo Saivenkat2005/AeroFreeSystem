@@ -32,6 +32,7 @@ export async function createTask(workspaceId, userId, projectId, data) {
 }
 
 export async function updateTask(taskId, workspaceId, userId, data) {
+  if (!mongoose.isValidObjectId(taskId)) throw badRequest('Invalid task id');
   const { workspace } = await getWorkspaceAccess(workspaceId, userId);
   const task = await Task.findOne({
     _id: new mongoose.Types.ObjectId(taskId),
