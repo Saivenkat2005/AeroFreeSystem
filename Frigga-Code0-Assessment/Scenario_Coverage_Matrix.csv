@@ -1,0 +1,6 @@
+﻿"Scenario area","Test cases","Coverage objective","Current execution"
+"Installation and discovery","TC-01–TC-03","Extension identity, view activation, repository list.","Limited setup observations recorded; repository switching not covered."
+"Indexing and repository context","TC-04–TC-12","Not-indexed, ready, scope, freshness, branch changes, non-Git and empty states.","TC-04/05 observed on SkyBook only; AeroFreeSystem cases not run."
+"Source understanding and answer quality","TC-13–TC-22","Architecture, entry points, end-to-end flows, data/auth, search, impact, setup, uncertainty.","TC-13 blocked; others not run."
+"Plans and agent execution","TC-23–TC-25","Plan quality, approval boundary, inspectable execution.","Not run."
+"Scale, recovery, privacy, isolation","TC-26–TC-30","Progress, failure handling, safe diagnostics, secret handling, multi-repository scoping.","Not run."

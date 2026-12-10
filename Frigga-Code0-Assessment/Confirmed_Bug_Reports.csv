@@ -1,0 +1,3 @@
+﻿"Record type","ID","Title","Confirmed defect?","Status","Details","Disposition"
+"Bug summary","N/A","No confirmed Code0 defect","No","None confirmed","Available evidence does not establish a reproducible product defect.","No bug report filed."
+"Observation","OBS-01","Chat prompt not submitted in recorded automation session","No","Manual retest required","Safe UI automation could not access the chat input; no user prompt was submitted and no answer was assessed.","Not a confirmed product defect; retest with a human user."

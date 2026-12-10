@@ -7,8 +7,10 @@ Assessment materials for the Frigga Cloud Labs Product Management Intern challen
 1. [01_Product_Experience_Report.md](./01_Product_Experience_Report.md) — recorded Code0 setup observations, evidence limits, product experience, recommendations, and manual workflows still to test.
 2. [02_GitHub_Repository_Analysis.md](./02_GitHub_Repository_Analysis.md) — source-verified architecture, API/auth flow, data relationships, setup, testing, and onboarding observations.
 3. [03_Product_Improvement_Opportunities.md](./03_Product_Improvement_Opportunities.md) — one combined report containing the 12 evidence-labeled opportunities, prioritization, and the complete PRD for the selected feature.
-4. [05_Code0_Testing_and_Environment_Report.md](./05_Code0_Testing_and_Environment_Report.md) — environment/setup report, selected repository, 30 test cases, scenario coverage matrix, defect status, screenshot note, and four usage reflections.
+4. [05_Code0_Testing_and_Environment_Report.md](./05_Code0_Testing_and_Environment_Report.md) — environment/setup report, selected repository, 30 test cases, scenario coverage matrix, defect status, screenshot note, and four usage reflections. Also available as [PDF](./05_Code0_Testing_and_Environment_Report.pdf) and [HTML](./05_Code0_Testing_and_Environment_Report.html).
 5. [evidence/README.md](./evidence/README.md) — evidence register and disclosure of what was not captured.
+
+Excel/Google Sheets-compatible CSV attachments: [test cases](./Code0_Test_Cases.csv), [scenario matrix](./Scenario_Coverage_Matrix.csv), [bug report register](./Confirmed_Bug_Reports.csv), and [usage reflection](./Code0_Usage_Reflection.csv).
 
 ## Evidence and source baseline
 

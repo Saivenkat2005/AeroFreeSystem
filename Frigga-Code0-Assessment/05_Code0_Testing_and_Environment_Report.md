@@ -141,3 +141,14 @@ No recording was made. No screenshot is fabricated. Before external submission, 
 4. Capture genuine screenshots for the setup, index state, source-grounded answer, and any reproducible issue; store them in `evidence/` with redactions.
 5. Promote an observation to a bug report only after the product behavior is reproducible and distinct from an automation, environment, or repository setup limitation.
 
+## 8. Spreadsheet-compatible attachments
+
+The following CSV files are included alongside this report and can be opened in Excel or imported into Google Sheets:
+
+- [30 Code0 test cases](./Code0_Test_Cases.csv)
+- [Scenario coverage matrix](./Scenario_Coverage_Matrix.csv)
+- [Bug report register](./Confirmed_Bug_Reports.csv) — explicitly records that no defects are confirmed and separates OBS-01 as a non-bug observation.
+- [Four Code0 usage reflections](./Code0_Usage_Reflection.csv)
+
+The report is also available as [PDF](./05_Code0_Testing_and_Environment_Report.pdf) and [editable HTML](./05_Code0_Testing_and_Environment_Report.html).
+

@@ -13,6 +13,8 @@ This folder is an evidence index. No screenshot file or Code0 response transcrip
 | M1 | Marketplace listing describes Code Graph, Feature Mapping, Git Workspace, multi-repository context, context-aware chat, plans/tasks, and agent workflows. | Vendor-described capabilities; not independently tested. |
 | S1 | Inline screenshot of the current VS Code window with CodeZero Files view and two repository entries. | Captured in the current conversation; not exported into this folder. Does not show an AeroFreeSystem Q&A. |
 
+The companion report and spreadsheet-compatible CSV files are linked from the assessment [README](../README.md). The CSV bug register distinguishes the absence of confirmed defects from observation OBS-01.
+
 ## Repository evidence
 
 The repository report uses source code and docs from the populated branch `copilot/featuredevflow-project-collaboration-platform` at commit `6e2def8cb4de485b5681c29d8f49a6cb3aab2d73`. The inspected `main` branch remained at `77d28c6` with only a short title README.
