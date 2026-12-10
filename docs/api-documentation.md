@@ -1,6 +1,6 @@
 # API reference
 
-Base URL: `http://localhost:4000/api`. Protected routes require a valid access token in the `Authorization` request header. Successful responses use `{ "success": true, "data": ... }`; errors use `{ "success": false, "error": { "message": "..." } }`.
+Base URL: `http://localhost:4000/api`. Protected routes require a valid access token in the `Authorization` request header. The API allows up to 300 requests per IP per 15 minutes; authentication routes allow 10 per IP in that window. Successful responses use `{ "success": true, "data": ... }`; errors use `{ "success": false, "error": { "message": "..." } }`.
 
 ## Authentication
 

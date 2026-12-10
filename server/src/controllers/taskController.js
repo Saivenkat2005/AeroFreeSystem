@@ -13,10 +13,16 @@ import { logActivity } from '../utils/activity.js';
 export async function index(req, res) {
   await getWorkspaceAccess(req.params.workspaceId, req.user.id);
   const query = { workspace: req.params.workspaceId };
-  if (req.query.project) query.project = req.query.project;
-  if (req.query.status && ['todo', 'in-progress', 'done'].includes(req.query.status)) query.status = req.query.status;
-  if (req.query.assignee) query.assignee = req.query.assignee;
-  if (req.query.search) query.title = { $regex: escapeRegex(String(req.query.search).slice(0, 100)), $options: 'i' };
+  if (req.query.project !== undefined) query.project = objectIdFilter(req.query.project, 'project');
+  if (req.query.status !== undefined) {
+    if (!['todo', 'in-progress', 'done'].includes(req.query.status)) throw badRequest('Invalid task status');
+    query.status = req.query.status;
+  }
+  if (req.query.assignee !== undefined) query.assignee = objectIdFilter(req.query.assignee, 'assignee');
+  if (req.query.search !== undefined) {
+    if (typeof req.query.search !== 'string') throw badRequest('Invalid search query');
+    query.title = { $regex: escapeRegex(req.query.search.slice(0, 100)), $options: 'i' };
+  }
   const page = Math.max(Number.parseInt(req.query.page, 10) || 1, 1);
   const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 100);
   const [tasks, total] = await Promise.all([
@@ -95,4 +101,11 @@ async function accessibleTask(taskId, userId) {
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function objectIdFilter(value, field) {
+  if (typeof value !== 'string' || !/^[a-f\d]{24}$/i.test(value)) {
+    throw badRequest(`Invalid ${field} id`);
+  }
+  return value;
 }

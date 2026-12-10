@@ -15,7 +15,7 @@ Browser
           MongoDB
 ```
 
-The client contains page-level workflows in `client/src/App.jsx`, shared authentication in `client/src/auth.jsx`, and a single Axios client in `client/src/api.js`. The API base URL can be configured through `VITE_API_URL`. The client sends its signed token in the `Authorization` request header; unauthorized API responses clear the local token and return the user to login.
+The client contains page-level workflows in `client/src/App.jsx`, shared authentication in `client/src/auth.jsx`, and a single Axios client in `client/src/api.js`. The API base URL can be configured through `VITE_API_URL`. The client sends its signed token in the `Authorization` request header; unauthorized API responses clear the local token and return the user to login. The API applies a general request limit plus a stricter authentication-attempt limit.
 
 Express routes live in `server/src/routes/index.js`. Routes apply shared authentication middleware before protected controllers. Controllers handle HTTP details and use Zod schemas from `server/src/validators/` to reject invalid payloads. Workspace membership and role decisions are centralized in `workspaceService.js`; task creation and assignment behavior is in `taskService.js`. Services/controllers persist domain records through the Mongoose models in `server/src/models/`.
 
