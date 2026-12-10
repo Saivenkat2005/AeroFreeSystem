@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Project from '../models/Project.js';
 import Task from '../models/Task.js';
 import { getWorkspaceAccess, requireWorkspaceAdmin } from '../services/workspaceService.js';
@@ -11,8 +12,24 @@ import ActivityLog from '../models/ActivityLog.js';
 
 export async function index(req, res) {
   await getWorkspaceAccess(req.params.workspaceId, req.user.id);
-  const projects = await Project.find({ workspace: req.params.workspaceId }).sort({ updatedAt: -1 });
-  return res.json({ success: true, data: { projects } });
+  const [projects, taskStats] = await Promise.all([
+    Project.find({ workspace: req.params.workspaceId }).sort({ updatedAt: -1 }),
+    Task.aggregate([
+      { $match: { workspace: new mongoose.Types.ObjectId(req.params.workspaceId) } },
+      { $group: { _id: '$project', total: { $sum: 1 }, completed: { $sum: { $cond: [{ $eq: ['$status', 'done'] }, 1, 0] } } } }
+    ])
+  ]);
+  const statsByProject = new Map(taskStats.map((stats) => [stats._id.toString(), stats]));
+  const withProgress = projects.map((project) => {
+    const stats = statsByProject.get(project._id.toString()) || { total: 0, completed: 0 };
+    return {
+      ...project.toObject(),
+      taskCount: stats.total,
+      completedTaskCount: stats.completed,
+      progress: stats.total ? Math.round((stats.completed / stats.total) * 100) : 0
+    };
+  });
+  return res.json({ success: true, data: { projects: withProgress } });
 }
 
 export async function create(req, res) {

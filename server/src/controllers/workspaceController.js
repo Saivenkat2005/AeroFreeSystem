@@ -52,7 +52,7 @@ export async function analytics(req, res) {
   const { workspace } = await getWorkspaceAccess(req.params.workspaceId, req.user.id);
   const [projectCount, tasks] = await Promise.all([
     Project.countDocuments({ workspace: workspace._id }),
-    Task.find({ workspace: workspace._id }).select('status dueDate assignee')
+    Task.find({ workspace: workspace._id }).select('status dueDate assignee').populate('assignee', 'name')
   ]);
   const now = new Date();
   const counts = {
@@ -64,8 +64,8 @@ export async function analytics(req, res) {
   };
   const teamProductivity = [...tasks.reduce((map, task) => {
     if (task.assignee) {
-      const key = task.assignee.toString();
-      const row = map.get(key) ?? { user: key, total: 0, completed: 0 };
+      const key = task.assignee._id.toString();
+      const row = map.get(key) ?? { user: key, name: task.assignee.name, total: 0, completed: 0 };
       row.total += 1;
       if (task.status === 'done') row.completed += 1;
       map.set(key, row);

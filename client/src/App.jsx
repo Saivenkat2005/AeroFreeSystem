@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useNavigate } from 'react-router-dom';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import api, { errorMessage } from './api.js';
 import { useAuth } from './auth.jsx';
+
+const AnalyticsChart = lazy(() => import('./AnalyticsChart.jsx'));
 
 function App() {
   const { user, loading } = useAuth();
@@ -75,7 +76,8 @@ const navigation = [
   { to: '/app/tasks', icon: '✓', label: 'Tasks' },
   { to: '/app/team', icon: '♧', label: 'Team' },
   { to: '/app/notifications', icon: '◉', label: 'Notifications' },
-  { to: '/app/analytics', icon: '▤', label: 'Analytics' }
+  { to: '/app/analytics', icon: '▤', label: 'Analytics' },
+  { to: '/app/settings', icon: '⚙', label: 'Settings' }
 ];
 
 function WorkspaceApp() {
@@ -111,7 +113,8 @@ function WorkspaceApp() {
 
   function created(workspaceItem) {
     setWorkspaces([workspaceItem, ...workspaces]);
-    chooseWorkspace(workspaceItem._id);
+    setWorkspace(workspaceItem);
+    localStorage.setItem('devflow-workspace', workspaceItem._id);
   }
 
   if (busy) return <div className="loading-screen">Loading your workspace…</div>;
@@ -188,7 +191,7 @@ function Dashboard({ workspace }) {
   return <Page title="Good work starts here." subtitle="Here’s what’s happening across your workspace." action={<Link className="button button-primary" to="/app/tasks">＋ New task</Link>}>
     {error && <p className="alert">{error}</p>}
     <div className="stats-grid">
-      <Stat label="Active projects" value={stats?.projects ?? '—'} icon="▦" tone="blue" />
+      <Stat label="Projects" value={stats?.projects ?? '—'} icon="▦" tone="blue" />
       <Stat label="Open tasks" value={stats?.pending ?? '—'} icon="◷" tone="violet" />
       <Stat label="Completed tasks" value={stats?.done ?? '—'} icon="✓" tone="green" />
       <Stat label="Overdue" value={stats?.overdue ?? '—'} icon="!" tone="orange" />
@@ -233,7 +236,7 @@ function Projects({ workspace }) {
     <section className="panel create-panel"><div className="panel-heading"><div><h2>Create a project</h2><p className="muted">Give your next milestone a clear direction.</p></div></div>
       <form className="inline-form" onSubmit={create}><label>Project name<input required minLength="2" maxLength="120" placeholder="e.g. Website refresh" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label><label>Description<input maxLength="1000" placeholder="What are we working on?" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></label><label>Due date<input type="date" value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} /></label><button className="button button-primary" disabled={busy}>{busy ? 'Creating…' : 'Create project'}</button></form>
     </section>
-    <div className="project-cards">{projects.map((project) => <article className="panel project-card" key={project._id}><div className="project-card-top"><span className="project-badge">{project.name.slice(0, 1).toUpperCase()}</span><select aria-label={`Status for ${project.name}`} value={project.status} onChange={(event) => changeStatus(project, event.target.value)}><option value="active">Active</option><option value="on-hold">On hold</option><option value="completed">Completed</option></select></div><h2>{project.name}</h2><p className="muted">{project.description || 'No description added yet.'}</p><div className="project-meta"><span>◷ {project.dueDate ? new Date(project.dueDate).toLocaleDateString() : 'No deadline'}</span><Link to="/app/tasks" className="subtle-link">View tasks →</Link></div></article>)}</div>
+    <div className="project-cards">{projects.map((project) => <article className="panel project-card" key={project._id}><div className="project-card-top"><span className="project-badge">{project.name.slice(0, 1).toUpperCase()}</span><select aria-label={`Status for ${project.name}`} value={project.status} onChange={(event) => changeStatus(project, event.target.value)}><option value="active">Active</option><option value="on-hold">On hold</option><option value="completed">Completed</option></select></div><h2>{project.name}</h2><p className="muted">{project.description || 'No description added yet.'}</p><div className="progress-summary"><span>Progress</span><b>{project.progress || 0}%</b></div><div className="progress-track"><span style={{ width: `${project.progress || 0}%` }} /></div><div className="project-meta"><span>{project.completedTaskCount || 0} of {project.taskCount || 0} tasks complete</span><Link to="/app/tasks" className="subtle-link">View tasks →</Link></div></article>)}</div>
     {!projects.length && <EmptyState title="Your project list is clear" text="Create a project above to start organizing team work." />}
   </Page>;
 }
@@ -252,7 +255,12 @@ function Tasks({ workspace }) {
       setTasks(taskResponse.data.data.tasks);
       const nextOptions = optionsResponse.data.data;
       setOptions(nextOptions);
-      setForm((current) => ({ ...current, project: current.project || nextOptions.projects[0]?._id || '' }));
+      setForm((current) => ({
+        ...current,
+        project: nextOptions.projects.some((project) => project._id === current.project)
+          ? current.project
+          : nextOptions.projects[0]?._id || ''
+      }));
     } catch (requestError) { setError(errorMessage(requestError)); }
   }
   useEffect(() => { load(); }, [workspace._id]);
@@ -355,7 +363,7 @@ function Analytics({ workspace }) {
   const [error, setError] = useState('');
   useEffect(() => { api.get(`/workspaces/${workspace._id}/analytics`).then(({ data: result }) => setData(result.data)).catch((requestError) => setError(errorMessage(requestError))); }, [workspace._id]);
   const chartData = data ? [{ name: 'Tasks', Completed: data.counts.done, Open: data.counts.pending, Overdue: data.counts.overdue }] : [];
-  return <Page title="Analytics" subtitle="A simple pulse check on your team’s work.">{error && <p className="alert">{error}</p>}<div className="stats-grid"><Stat label="Projects" value={data?.counts.projects ?? '—'} icon="▦" tone="blue" /><Stat label="All tasks" value={data?.counts.total ?? '—'} icon="✓" tone="violet" /><Stat label="Completed" value={data?.counts.done ?? '—'} icon="↗" tone="green" /><Stat label="Overdue" value={data?.counts.overdue ?? '—'} icon="!" tone="orange" /></div><section className="panel chart-panel"><div className="panel-heading"><div><h2>Task status</h2><p className="muted">Tasks across this workspace</p></div></div><div className="chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={chartData} barSize={48}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="name" axisLine={false} tickLine={false} /><YAxis allowDecimals={false} axisLine={false} tickLine={false} /><Tooltip /><Bar dataKey="Completed" fill="#31aa7a" radius={[6, 6, 0, 0]} /><Bar dataKey="Open" fill="#6474e9" radius={[6, 6, 0, 0]} /><Bar dataKey="Overdue" fill="#f3a342" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div></section><section className="panel"><div className="panel-heading"><div><h2>Team productivity</h2><p className="muted">Tasks completed by assigned teammate</p></div></div>{data?.teamProductivity.length ? data.teamProductivity.map((person) => <div className="productivity-row" key={person.user}><span className="mini-avatar">{person.user.slice(-2).toUpperCase()}</span><span>{person.user}</span><span className="muted">{person.completed} / {person.total} complete</span></div>) : <p className="muted">Assign tasks to teammates to see team progress.</p>}</section></Page>;
+  return <Page title="Analytics" subtitle="A simple pulse check on your team’s work.">{error && <p className="alert">{error}</p>}<div className="stats-grid"><Stat label="Projects" value={data?.counts.projects ?? '—'} icon="▦" tone="blue" /><Stat label="All tasks" value={data?.counts.total ?? '—'} icon="✓" tone="violet" /><Stat label="Completed" value={data?.counts.done ?? '—'} icon="↗" tone="green" /><Stat label="Overdue" value={data?.counts.overdue ?? '—'} icon="!" tone="orange" /></div><section className="panel chart-panel"><div className="panel-heading"><div><h2>Task status</h2><p className="muted">Tasks across this workspace</p></div></div><div className="chart"><Suspense fallback={<p className="muted">Loading chart…</p>}><AnalyticsChart data={chartData} /></Suspense></div></section><section className="panel"><div className="panel-heading"><div><h2>Team productivity</h2><p className="muted">Tasks completed by assigned teammate</p></div></div>{data?.teamProductivity.length ? data.teamProductivity.map((person) => <div className="productivity-row" key={person.user}><span className="mini-avatar">{initials(person.name)}</span><span>{person.name}</span><span className="muted">{person.completed} / {person.total} complete</span></div>) : <p className="muted">Assign tasks to teammates to see team progress.</p>}</section></Page>;
 }
 
 function Settings({ workspace, user, onUpdated }) {

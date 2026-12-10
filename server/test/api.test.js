@@ -1,12 +1,7 @@
-import { after, test } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
-import mongoose from 'mongoose';
 import app from '../src/app.js';
-
-after(async () => {
-  await mongoose.disconnect();
-});
 
 test('health endpoint reports API status without a database connection', async () => {
   const response = await request(app).get('/api/health');
